@@ -32,8 +32,8 @@ point,set,winner,loser,category,last_player,last_action,last_part,last_tip,point
 31,1,ISR,BRA,net,Hiltinho,attack,head,3.0,Hiltinho
 32,2,BRA,ISR,out,Maor_Haas,reception,knee,1.0,Maor_Haas
 33,2,BRA,ISR,out,Ron_Ben_Ishay,reception,foot,1.0,Ron_Ben_Ishay
-34,2,BRA,ISR,fault,Hiltinho,attack,foot,1.0,Maor_Haas
-35,2,BRA,ISR,not_shown,,,,,
+34,2,BRA,ISR,out,Maor_Haas,reception,foot,1.0,Maor_Haas
+35,2,BRA,ISR,fault,Hiltinho,attack,foot,1.0,Maor_Haas
 36,2,BRA,ISR,winning_touch,Hiltinho,attack,foot,2.0,
 37,2,ISR,BRA,out,Franklin,reception,foot,1.0,Franklin
 38,2,ISR,BRA,out,Franklin,attack,head,3.0,Franklin

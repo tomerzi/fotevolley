@@ -9,6 +9,6 @@ ISR,Maor_Haas,attack,1,6,36,0,0,3,46
 ISR,Maor_Haas,reception,11,10,3,2,1,1,28
 ISR,Maor_Haas,set,6,2,2,0,0,0,10
 ISR,Ron_Ben_Ishay,attack,1,9,7,0,0,2,19
-ISR,Ron_Ben_Ishay,reception,1,10,4,0,0,0,15
-ISR,Ron_Ben_Ishay,set,28,8,0,0,0,4,40
+ISR,Ron_Ben_Ishay,reception,2,10,4,0,0,0,16
+ISR,Ron_Ben_Ishay,set,27,8,0,0,0,4,39
 All,,,95,112,94,2,1,13,317

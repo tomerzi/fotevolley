@@ -49,8 +49,11 @@ touch,23,7,887,Maor_Haas,action,attack,"owner 2026-11-24 labelling game: first-t
 touch,80,19,2832,Maor_Haas,action,reception,"owner 2026-11-24 labelling game: rally 19 check: Maor's shin touch is a reception, Ron set and then touched the net (supersedes the sample answer ""dead ball"")"
 touch,252,39,9094,Ron_Ben_Ishay,action,attack,"owner 2026-11-24 labelling game: failed attack (marked ""dead ball"" = failed attack); unchanged"
 point,,19,,Ron_Ben_Ishay,fault_by,Ron_Ben_Ishay,owner 2026-11-24 labelling game: net fault committed by Ron_Ben_Ishay
-point,,34,,Maor_Haas,fault_by,Maor_Haas,owner 2026-11-24 labelling game: net fault committed by Maor_Haas
+point,,35,,Maor_Haas,fault_by,Maor_Haas,"owner 2026-11-24 labelling game: net fault committed by Maor_Haas | moved to point 35 (owner 2026-11-28: the net fault ends point 35, v3 7700-7799)"
 point,,50,,Hiltinho,fault_by,Hiltinho,owner 2026-11-24 labelling game: net fault committed by Hiltinho
 point,,27,,Maor_Haas,missing_touch,False,"owner 2026-11-24 labelling game: the last touch is Maor's set (foot) at v3 5049 (marked 5050); no touch is missing; replaces the earlier ""a touch at 5092-5124 is missing"""
 point,,39,,,missing_touch,False,"owner 2026-11-24 labelling game: the moment marked (Maor, 9080) is touch 251 at 9078; no touch missing"
 add_detail,,56,12700,Ron_Ben_Ishay,body_part,foot,"owner 2026-11-24 labelling game: Ron's added last touch: foot, about v3 12700"
+point,,34,,Maor_Haas,end,out,owner 2026-11-28: point 34 = v3 7401-7699; it ends when Maor_Haas's reception (7572) goes out; Franklin then catches the ball
+point,,35,,Maor_Haas,boundaries,7700-7799,"owner 2026-11-28: point 35 = v3 7700-7799 (Ron 7735, Maor 7764, Hiltinho 7779, Maor net fault); 7800-8012 is between points"
+touch,210,34,7572,Maor_Haas,action,reception,owner 2026-11-28: Maor_Haas's reception goes out and ends point 34 (not an attack)

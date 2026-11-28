@@ -56,6 +56,8 @@ def main():
         else:   # ok / relabel: a landing spot
             if m['spot']:
                 s = m['spot']; f, x, y = s['frame'], s['court_x'], s['court_y']
+                if s.get('shown') and gaps.get(n, np.nan) > GAP_MAX:   # a confirmed shown spot, frozen in the marks
+                    row['check'] = f'confirmed shown spot is {int(gaps[n])} px from the detected ball'
             else:
                 f, x, y = int(shown.at[n, 'frame']), float(shown.at[n, 'x']), float(shown.at[n, 'y'])
                 if gaps.get(n, np.nan) > GAP_MAX:

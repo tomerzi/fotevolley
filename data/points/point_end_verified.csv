@@ -32,8 +32,8 @@ point,set,winner,recorded_winner,loser,owner_category,last_touch,out_edge,frame,
 31,1,ISR,BRA,BRA,net_fall,Hiltinho,,,,,,,,,net,True,owner says ISR won; the score files say BRA,,הנקודה הייתה לישראל ואז היה 17-14 ואת הנקודה 18-14 היא לא צולמה כי ישר מההגשה של ישראל הכדור יצא החוצה
 32,2,BRA,BRA,ISR,out,Maor_Haas,right_base,,,,,,,,out,True,,,
 33,2,BRA,BRA,ISR,out,Ron_Ben_Ishay,far_side,,,,,,,,out,True,,,
-34,2,BRA,BRA,ISR,net_fault,,,,,,,,,,fault,True,,,
-35,2,BRA,BRA,ISR,not_shown,,,,,,,,,,excluded,False,video does not show the point,,
+34,2,BRA,BRA,ISR,out,Maor_Haas,,,,,,,,,out,True,,,owner 2026-11-28: Maor_Haas's reception (v3 7572) goes out; the point is Brazil's (the earlier net_fault belonged to the next point)
+35,2,BRA,BRA,ISR,net_fault,Maor_Haas,,,,,,,,,fault,True,,,owner 2026-11-28: Maor_Haas touched the net after Hiltinho's touch (v3 7779); point Brazil
 36,2,BRA,BRA,ISR,relabel,Hiltinho,,9658.0,0.68,5.14,L4,mid,base,ISR,landed_in,True,,,
 37,2,ISR,ISR,BRA,out,Franklin,far_side,,,,,,,,out,True,,,
 38,2,ISR,ISR,BRA,out,Franklin,far_side,,,,,,,,out,True,,,

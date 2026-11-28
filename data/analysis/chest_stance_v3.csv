@@ -54,7 +54,7 @@ touch,frame,time_sec,rally,in_play,player,frames_used,left_x,left_y,right_x,righ
 197,7231,289.25,33,True,Maor_Haas,3,5.461,1.569,4.807,1.132,0.786,0.653,0.436,0.159,0.77,0.028,planted,0.302,moving,False,stand,True
 204,7401,296.04,34,False,Maor_Haas,3,2.756,2.422,2.047,2.768,0.789,0.709,0.346,0.669,0.418,1.694,moving,1.988,moving,False,stand,True
 205,7437,297.49,34,True,Ron_Ben_Ishay,3,5.892,3.939,6.78,4.076,0.898,0.887,0.137,0.853,0.279,0.703,moving,0.673,moving,False,stand,True
-214,7735,309.39,34,True,Ron_Ben_Ishay,3,5.655,3.875,6.46,3.916,0.806,0.805,0.041,0.779,0.206,0.029,planted,0.013,planted,False,stand,True
+214,7735,309.39,35,True,Ron_Ben_Ishay,3,5.655,3.875,6.46,3.916,0.806,0.805,0.041,0.779,0.206,0.029,planted,0.013,planted,False,stand,True
 222,8026,321.04,36,True,Ron_Ben_Ishay,3,5.676,5.397,5.072,5.283,0.615,0.605,0.113,0.613,0.059,0.488,moving,0.468,moving,False,stand,True
 225,8109,324.36,36,True,Hiltinho,3,9.265,4.995,9.788,4.669,0.616,0.522,0.326,0.498,0.361,0.021,planted,0.036,planted,False,stand,True
 228,8245,329.79,36,True,Franklin,3,11.462,2.298,11.663,2.729,0.475,0.201,0.43,0.107,0.462,0.033,planted,0.017,planted,False,stand,True

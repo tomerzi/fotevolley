@@ -230,11 +230,11 @@ touch,frame,time_sec,rally,set,player,team,body_part,in_play,action,subtype,infe
 207.0,7489,299.56,34,2,Franklin,BRA,foot,True,reception,after_attack,False,2.0,1.0,3.0,False
 208.0,7518,300.72,34,2,Hiltinho,BRA,head,True,set,,False,2.0,2.0,3.0,False
 209.0,7554,302.16,34,2,Franklin,BRA,head,True,attack,returned,False,2.0,3.0,3.0,False
-210.0,7572,302.88,34,2,Maor_Haas,ISR,foot,True,reception,after_attack,False,3.0,1.0,3.0,False
-214.0,7735,309.4,34,2,Ron_Ben_Ishay,ISR,chest,True,set,,False,3.0,2.0,3.0,False
-215.0,7764,310.56,34,2,Maor_Haas,ISR,head,True,attack,returned,False,3.0,3.0,3.0,False
-216.0,7779,311.16,34,2,Hiltinho,BRA,foot,True,attack,kill,False,4.0,1.0,1.0,False
-,7802,312.08,35,2,,BRA,,True,serve,inferred,True,0.0,1.0,1.0,False
+210.0,7572,302.88,34,2,Maor_Haas,ISR,foot,True,reception,owner,False,3.0,1.0,1.0,True
+,7700,308.0,35,2,,BRA,,True,serve,inferred,True,0.0,1.0,1.0,False
+214.0,7735,309.4,35,2,Ron_Ben_Ishay,ISR,chest,True,reception,after_serve,False,1.0,1.0,2.0,False
+215.0,7764,310.56,35,2,Maor_Haas,ISR,head,True,attack,returned,False,1.0,2.0,2.0,False
+216.0,7779,311.16,35,2,Hiltinho,BRA,foot,True,attack,kill,False,2.0,1.0,1.0,False
 217.0,7815,312.6,35,2,Franklin,BRA,foot,False,dead,,False,,,,False
 218.0,7920,316.8,35,2,Franklin,BRA,foot,False,dead,,False,,,,False
 219.0,7929,317.16,35,2,Franklin,BRA,foot,False,dead,,False,,,,False

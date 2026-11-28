@@ -1,5 +1,5 @@
 {
- "source": "owner's marks, review page database (collection marks), read 2026-10-31; problem points updated 2026-10-31 (second pass); points 6,10,31,49-52 updated (third pass); points 49 and 51 final (fourth pass)",
+ "source": "owner's marks, review page database (collection marks), read 2026-10-31; problem points updated 2026-10-31 (second pass); points 6,10,31,49-52 updated (third pass); points 49 and 51 final (fourth pass); shown spots the owner confirmed are frozen into \"spot\" with shown=true (2026-11-28), so a re-run keeps them",
  "marks": [
   {
    "point": 1,
@@ -81,7 +81,12 @@
    "category": "ok",
    "last_touch": "Hiltinho",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 7.67,
+    "court_y": 3.72,
+    "frame": 848,
+    "shown": true
+   },
    "note": "",
    "winner_owner": "ISR"
   },
@@ -114,7 +119,12 @@
    "category": "ok",
    "last_touch": "Franklin",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 6.39,
+    "court_y": 4.4,
+    "frame": 1234,
+    "shown": true
+   },
    "note": "",
    "winner_owner": "BRA"
   },
@@ -123,7 +133,12 @@
    "category": "ok",
    "last_touch": "Maor_Haas",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 14.32,
+    "court_y": 0.11,
+    "frame": 1524,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -198,7 +213,12 @@
    "category": "ok",
    "last_touch": "Maor_Haas",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 6.53,
+    "court_y": 3.86,
+    "frame": 2925,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -207,7 +227,12 @@
    "category": "ok",
    "last_touch": "Hiltinho",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 12.32,
+    "court_y": 3.4,
+    "frame": 3012,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -225,7 +250,12 @@
    "category": "ok",
    "last_touch": "Hiltinho",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 6.61,
+    "court_y": 6.96,
+    "frame": 3884,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -252,7 +282,12 @@
    "category": "ok",
    "last_touch": "Maor_Haas",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 15.37,
+    "court_y": 0.59,
+    "frame": 4323,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -303,7 +338,12 @@
    "category": "ok",
    "last_touch": "Ron_Ben_Ishay",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 11.7,
+    "court_y": 3.06,
+    "frame": 6752,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -312,7 +352,12 @@
    "category": "ok",
    "last_touch": "Hiltinho",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 13.19,
+    "court_y": 2.22,
+    "frame": 7065,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -321,7 +366,12 @@
    "category": "ok",
    "last_touch": "Maor_Haas",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 6.71,
+    "court_y": 4.11,
+    "frame": 7197,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -354,20 +404,20 @@
   },
   {
    "point": 34,
-   "category": "net_fault",
-   "last_touch": null,
+   "category": "out",
+   "last_touch": "Maor_Haas",
    "out_edge": null,
    "spot": null,
-   "note": "",
+   "note": "owner 2026-11-28: Maor_Haas's reception (v3 7572) goes out; the point is Brazil's (the earlier net_fault belonged to the next point)",
    "winner_owner": null
   },
   {
    "point": 35,
-   "category": "not_shown",
-   "last_touch": null,
+   "category": "net_fault",
+   "last_touch": "Maor_Haas",
    "out_edge": null,
    "spot": null,
-   "note": "",
+   "note": "owner 2026-11-28: Maor_Haas touched the net after Hiltinho's touch (v3 7779); point Brazil",
    "winner_owner": null
   },
   {
@@ -408,7 +458,12 @@
    "category": "ok",
    "last_touch": "Ron_Ben_Ishay",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 9.1,
+    "court_y": 5.68,
+    "frame": 10647,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -465,7 +520,12 @@
    "category": "ok",
    "last_touch": "Franklin",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 0.91,
+    "court_y": -0.12,
+    "frame": 11903,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -534,7 +594,12 @@
    "category": "ok",
    "last_touch": "Maor_Haas",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 7.49,
+    "court_y": 6.96,
+    "frame": 13757,
+    "shown": true
+   },
    "note": "הנקודה היא לישראל ,היה טעות בלוח תוצאות",
    "winner_owner": "ISR"
   },
@@ -543,7 +608,12 @@
    "category": "ok",
    "last_touch": "Franklin",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 9.71,
+    "court_y": 0.23,
+    "frame": 14058,
+    "shown": true
+   },
    "note": "",
    "winner_owner": "BRA"
   },
@@ -567,7 +637,12 @@
    "category": "ok",
    "last_touch": "Hiltinho",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 10.46,
+    "court_y": 6.21,
+    "frame": 14415,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -600,7 +675,12 @@
    "category": "ok",
    "last_touch": "Ron_Ben_Ishay",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 10.51,
+    "court_y": 6.63,
+    "frame": 14855,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -609,7 +689,12 @@
    "category": "ok",
    "last_touch": "Maor_Haas",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 1.2,
+    "court_y": 0.3,
+    "frame": 15145,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
@@ -618,7 +703,12 @@
    "category": "ok",
    "last_touch": "Ron_Ben_Ishay",
    "out_edge": null,
-   "spot": null,
+   "spot": {
+    "court_x": 8.44,
+    "court_y": 4.99,
+    "frame": 15336,
+    "shown": true
+   },
    "note": "",
    "winner_owner": null
   },
