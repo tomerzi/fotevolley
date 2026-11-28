@@ -36,6 +36,9 @@ In play: head 107, chest 97, foot 94, shoulder 9, shin 8, thigh 7, arm 4, torso 
 - Catch: the ball stops in the air (speed out < 4 px/frame, not on sand) on an arm/hand -> dead; later events of the
   same rally row get their own serve search and rally rules (segment `seg`). Rally 34 holds a replayed point (score
   unchanged at 7630-7779): 7623 Franklin catch, 7678/7685 pre-serve juggling now dead; the real point starts 7713.
+  CORRECTED 2026-11-28 (owner): not a replay. Point 34 (v3 7401-7699) ends when Maor_Haas's reception at 7572 goes
+  out; Franklin then catches the ball. Point 35 is v3 7700-7799 (Ron 7735, Maor 7764, Hiltinho 7779, Maor net fault);
+  7800-8012 is between points (data/points/rallies_v3video.csv, rallies_v2.csv).
 - Unclear "nobody" events checked frame by frame: 0 and 1627 are the first frame after a camera cut (ball just falling;
   the touch is the next event), 540 is the ball landing on the sand and rolling to a foot -> all correctly nobody.
   1619 = nobody (Hiltinho header 1601, net 1606, sand; user watched it) and 7618 = nobody,

@@ -25,3 +25,11 @@ short tracks). They were shown in 32 groups (Q1-Q32) with the 3x3 squares drawn 
 square for 13 groups (58 frames); `scripts/analysis/player_positions.py` moves those points to the nearest point
 inside the named square (src `owner_square`). The other groups keep the automatic point (box bottom); Q12 (Maor_Haas,
 frame 4638) stays without a position.
+
+## Points 34 and 35 (2026-11-28)
+The rally window "34" held two points and "35" held only the time between points. Owner, from the clips: point 34
+(v3 7401-7699) ends when Maor_Haas's reception at 7572 goes out (Brazil); Franklin then catches the ball. Point 35
+(v3 7700-7799): Ron 7735 (reception), Maor 7764 (attack), Hiltinho 7779, then Maor_Haas touches the net (Brazil).
+Fixed in data/points/rallies_v3video.csv, rallies_v2.csv, landing_marks_owner.json, touch_labels_final.csv (rally of
+touches 214-216) and owner_decisions.csv. The owner-confirmed shown landing spots are now frozen into
+landing_marks_owner.json, so scripts/analysis/point_end_verified.py can be re-run.

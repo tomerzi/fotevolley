@@ -32,8 +32,8 @@ rally,set,loser,score,point_frame,time_sec,source,distance_m,uncertain,reason
 31,1,ISR,13-18,7970,318.8,hand-marked moment,2.64,False,
 32,2,ISR,0-1,8206,328.24,own error (last touch),2.21,False,
 33,2,ISR,0-2,8681,347.24,own error (last touch),3.43,False,
-34,2,ISR,0-3,9130,365.2,rally end (fallback),3.46,True,no clear landing (near the net or hidden); marked unclear by hand
-35,2,ISR,0-4,9263,370.52,ball track landing,0.96,True,last touch at sand level (maybe after the point); marked unclear by hand; a player hidden from the camera; unusual distance 0.96 m
+34,2,ISR,0-3,8905,356.2,own error (last touch),3.18,True,marked unclear by hand; a player hidden from the camera
+35,2,ISR,0-4,9132,365.28,rally end (fallback),3.4,True,no clear landing (near the net or hidden); marked unclear by hand
 36,2,ISR,0-5,9658,386.32,hand-marked moment,3.34,False,
 37,2,BRA,1-5,9756,390.24,own error (last touch),3.41,False,
 38,2,BRA,2-5,9967,398.68,own error (last touch),2.59,False,

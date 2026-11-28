@@ -31,7 +31,8 @@ rally,set,winner,end_type,owner_category,last_player,last_team,body_part,side,ac
 31,1,ISR,net,net_fall,Hiltinho,BRA,head,,attack,3.0,3.0,losing_touch,True,True,Hiltinho,,,,True
 32,2,BRA,out,out,Maor_Haas,ISR,knee,right,reception,1.0,1.0,losing_touch,True,True,Maor_Haas,,,,True
 33,2,BRA,out,out,Ron_Ben_Ishay,ISR,foot,left,reception,1.0,1.0,losing_touch,True,True,Ron_Ben_Ishay,,,,True
-34,2,BRA,fault,net_fault,Hiltinho,BRA,foot,left,attack,1.0,1.0,winning_touch,False,True,,,,,False
+34,2,BRA,out,out,Maor_Haas,ISR,foot,right,reception,1.0,1.0,losing_touch,True,True,Maor_Haas,,,,True
+35,2,BRA,fault,net_fault,Hiltinho,BRA,foot,left,attack,1.0,1.0,winning_touch,False,True,Maor_Haas,,,,False
 36,2,BRA,landed_in,relabel,Hiltinho,BRA,foot,right,attack,2.0,2.0,winning_touch,True,True,Hiltinho,0.68,5.14,L4,True
 37,2,ISR,out,out,Franklin,BRA,foot,right,reception,1.0,1.0,losing_touch,True,True,Franklin,,,,True
 38,2,ISR,out,out,Franklin,BRA,head,,attack,3.0,3.0,losing_touch,True,True,Franklin,,,,True
