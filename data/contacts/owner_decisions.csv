@@ -57,3 +57,4 @@ add_detail,,56,12700,Ron_Ben_Ishay,body_part,foot,"owner 2026-11-24 labelling ga
 point,,34,,Maor_Haas,end,out,owner 2026-11-28: point 34 = v3 7401-7699; it ends when Maor_Haas's reception (7572) goes out; Franklin then catches the ball
 point,,35,,Maor_Haas,boundaries,7700-7799,"owner 2026-11-28: point 35 = v3 7700-7799 (Ron 7735, Maor 7764, Hiltinho 7779, Maor net fault); 7800-8012 is between points"
 touch,210,34,7572,Maor_Haas,action,reception,owner 2026-11-28: Maor_Haas's reception goes out and ends point 34 (not an attack)
+touch,283,46,10582,Ron_Ben_Ishay,action,set,"owner 2026-11-29 (report review): Ron's chest touch after Maor's reception is a set that went out, not an attack"

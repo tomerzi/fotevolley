@@ -73,7 +73,7 @@ touch,frame,v2_frame,time_sec,set,point,team,player,stature_m,action,subtype,los
 274,10241,11974,409.65,2,45.0,ISR,Ron_Ben_Ishay,1.742,set,owner,False,False,1.7,0.08,flight_fit,0.98,5.9,80.0,stand,False,True,0.577,0.495,0.298,0.428,0.387,moving,moving,0,0.777,0.511,1.88,1.22,L3
 277,10336,12069,413.44,2,45.0,BRA,Franklin,1.791,set,,False,True,1.43,0.08,flight_fit,0.8,7.2,82.0,stand,False,True,0.323,0.283,0.156,0.3,0.12,moving,moving,0,1.477,1.321,1.79,0.91,R1
 282,10545,12348,421.81,2,46.0,ISR,Maor_Haas,1.722,reception,after_serve,False,False,1.39,0.25,flight_fit,0.81,12.0,35.0,stand,False,True,0.342,0.178,0.292,0.331,0.087,planted,moving,1,1.295,0.736,5.32,1.54,L2
-283,10582,12385,423.28,2,46.0,ISR,Ron_Ben_Ishay,1.742,attack,error,True,False,1.07,0.08,flight_fit,0.62,7.1,63.0,box,False,False,,,,,,unseen,unseen,0,2.225,0.836,0.9,3.32,L6
+283,10582,12385,423.28,2,46.0,ISR,Ron_Ben_Ishay,1.742,set,owner,True,False,1.07,0.08,flight_fit,0.62,7.1,63.0,box,False,False,,,,,,unseen,unseen,0,2.225,0.836,0.9,3.32,L6
 284,10662,12486,426.46,2,47.0,ISR,Ron_Ben_Ishay,1.742,set,owner,False,False,1.47,0.25,flight_fit,0.85,7.4,72.0,stand,False,True,0.801,0.558,0.576,0.507,0.621,moving,planted,1,1.093,0.844,2.84,2.17,L2
 287,10755,12579,430.2,2,47.0,BRA,Hiltinho,1.686,set,,False,True,1.26,0.08,flight_fit,0.75,7.8,87.0,stand,False,True,0.735,0.619,0.396,0.703,0.214,moving,moving,0,4.169,0.47,4.13,0.44,R2
 290,10845,12669,433.79,2,47.0,ISR,Maor_Haas,1.722,set,,False,False,1.5,0.08,flight_fit,0.87,6.4,79.0,stand,False,True,0.428,0.428,0.008,0.416,0.101,moving,moving,0,1.384,0.973,3.17,2.83,L5

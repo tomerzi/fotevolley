@@ -129,7 +129,7 @@ touch,rally,set,player,team,action,body_part,to,next_action,quality,air_time_s,a
 277.0,45,2,Franklin,BRA,set,chest,Hiltinho,attack,to_attack,1.04,3.04,0.08,1.91
 279.0,45,2,Maor_Haas,ISR,reception,head,Ron_Ben_Ishay,set,to_attack,1.24,3.28,0.4,2.51
 280.0,45,2,Ron_Ben_Ishay,ISR,set,shoulder,Maor_Haas,attack,to_attack,1.68,4.61,0.08,3.17
-282.0,46,2,Maor_Haas,ISR,reception,chest,Ron_Ben_Ishay,attack,to_attack,1.48,3.97,0.08,4.15
+282.0,46,2,Maor_Haas,ISR,reception,chest,Ron_Ben_Ishay,set,kept,1.48,3.97,0.08,4.15
 284.0,47,2,Ron_Ben_Ishay,ISR,set,chest,Maor_Haas,attack,to_attack,1.48,4.52,0.08,4.33
 286.0,47,2,Franklin,BRA,reception,head,Hiltinho,set,to_attack,1.72,4.39,0.15,4.84
 287.0,47,2,Hiltinho,BRA,set,chest,Franklin,attack,to_attack,1.24,3.9,0.08,3.41

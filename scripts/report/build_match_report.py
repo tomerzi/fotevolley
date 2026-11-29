@@ -19,6 +19,7 @@ RB = pd.read_csv(A + 'return_to_base_summary.csv'); PH = json.load(open(A + 'pha
 ST = pd.read_csv('coach_analysis/recomputed_2026-11-24/touches.csv')[['touch', 'stance']]; SPD = pd.read_csv(A + 'touch_speed_v3.csv')[['touch', 'approach_speed', 'speed_at_touch']]
 DR = pd.read_csv(A + 'report/touch_directions.csv'); SP = pd.read_csv(A + 'report/set_partner.csv'); FS = pd.read_csv(A + 'report/set_foot_side.csv')
 POS = pd.read_csv(A + 'player_positions_v3.csv', usecols=['frame', 'player', 'x', 'y']).drop_duplicates(['frame', 'player']).set_index(['frame', 'player'])
+NDEC = int(((lambda d: d[(d.kind == 'touch') & (d.field == 'action')])(pd.read_csv('data/contacts/owner_decisions.csv'))).touch.nunique())
 T = T.merge(ST, on='touch', how='left').merge(SPD, on='touch', how='left')
 e = lambda s: html.escape(str(s))
 
@@ -203,7 +204,7 @@ ap = T.groupby(['action', 'body_part']).size().unstack(fill_value=0)
 lead = (f"השחקנים נוגעים בכדור כמעט באותה מידה בכף הרגל ({int(tot.get('foot', 0))}), בחזה ({int(tot.get('chest', 0))}) ובראש ({int(tot.get('head', 0))}). "
         f"בקבלה משתמשים הכי הרבה ב{BP[ap.loc['reception'].idxmax()]}, בהגבהה ב{BP[ap.loc['set'].idxmax()]}, ובהתקפה ב{BP[ap.loc['attack'].idxmax()]}.")
 body = tbl(['שחקן', 'סך הכול'] + [BP[b] for b in parts], rows) + '<h3>חלק הגוף לפי סוג הפעולה</h3>' + tbl(['פעולה'] + [BP[b] for b in parts], [(AC[a],) + tuple(int(ap.at[a, b]) if b in ap and ap.at[a, b] else '' for b in parts) for a in AC])
-S.append(sec(6, 'כמות נגיעות בכל חלק גוף', lead, body, 'touch_outcomes.csv (מבוסס על touch_labels_final.csv)', 'v'))
+S.append(sec(6, 'כמות נגיעות בכל חלק גוף', lead, body, 'touch_outcomes.csv (מבוסס על touch_labels_final.csv)', 'm'))
 
 # ---------------------------------------------------------------- 7 success by touch type, reception stability
 ok = T[T.success.notna()]; rows = []
@@ -226,7 +227,7 @@ lead = ("שלושה מדדים נפרדים. " +
 body = ('<h3>התקפות שהשיגו נקודה</h3>' + tbl(['שחקן', 'התקפות', 'השיגו נקודה', 'היריב החזיר', 'הסתיימו באובדן הנקודה', 'לא סווגו'], ka) +
         '<h3>קבלות: שיעור ההגעה להתקפה לפי חלק גוף</h3>' + tbl(['שחקן', 'חלק גוף', 'קבלות', 'הובילו להתקפה', 'הסתיימו באובדן הנקודה'], rr, 'מוצגים רק צירופים עם 3 קבלות לפחות. במדגמים של פחות מ-10 האחוז משתנה מאוד עם נגיעה אחת.') +
         more('נגיעות שלא הסתיימו באובדן הנקודה, לפי שחקן וסוג פעולה', '<p class="cap">זה אינו שיעור ההתקפות שהשיגו נקודה: גם התקפה שהיריב החזיר נספרת כאן.</p>' + tbl(['שחקן'] + [AC[a] for a in AC], rows)))
-S.append(sec(7, 'אחוז הצלחה לפי סוג נגיעה ויציבות הקבלה', lead, body, 'touch_outcomes.csv', 'v'))
+S.append(sec(7, 'אחוז הצלחה לפי סוג נגיעה ויציבות הקבלה', lead, body, 'touch_outcomes.csv', 'm'))
 
 # ---------------------------------------------------------------- 8 set quality
 sq = SQ[SQ.action == 'set']; rows = []
@@ -274,7 +275,7 @@ lead = (f"ישראל הפסידה {lost_n['ISR']} נקודות; ב-{len(isr)} מ
 body = ('<h3>איך הסתיימו הנקודות שבהן הקבוצה המפסידה נגעה אחרונה</h3>' + tbl(['קבוצה', 'נקודות שהפסידה', 'מהן נגעה אחרונה'] + list(ET.values()), endrows) +
         '<h3>מי נגע אחרון בנקודות האלה</h3>' + tbl(['שחקן', 'נקודות', 'פעולה', 'חלק גוף', 'איזו נגיעה מתוך השלוש'], rows) +
         '<details><summary>כל הנקודות האלה, אחת אחת</summary>' + tbl(['נקודה', 'נוגע אחרון', 'פעולה', 'חלק גוף', 'נגיעה', 'איך הסתיימה'], det) + '</details>')
-S.append(sec(10, 'שרשרת הטעויות', lead, body, 'point_touches.csv, point_end_verified.csv', 'v'))
+S.append(sec(10, 'שרשרת הטעויות', lead, body, 'point_touches.csv, point_end_verified.csv', 'm'))
 
 # ---------------------------------------------------------------- 11 phase heat maps
 PHN = {'serve': 'הגשה', 'reception': 'קבלה', 'build': 'בניית מתקפה', 'attack': 'אחרי התקפה', 'defence': 'הגנה'}; body = ''
@@ -414,11 +415,18 @@ ev(15, [('הגבהות רגל שנמדדו', tl(fsf, lambda r: f'נק׳ {int(r.r
 for i in SEC: SEC[i] = SEC[i].replace(f'<!--EV{i}-->', EVH.get(i, ''))
 ORDER = [10, 5, 4, 12, 7, 8, 1, 2, 11]                                     # the main report; APX follows in the appendix
 # ---------------------------------------------------------------- reliability table
-rel = [('מי נגע בכדור ובאיזה חלק גוף', 'נבדק ביד', 'כל 317 הנגיעות עברו בדיקה של הבעלים'), ('סוג הפעולה (קבלה, הגבהה, התקפה)', 'נבדק ביד בחלקו', 'כלל שלוש הנגיעות + החלטות הבעלים; במדגם: 20/20 התקפות, 20/20 הגבהות, 14/20 קבלות'),
+rel = [('מי נגע בכדור ובאיזה חלק גוף', 'נבדק ביד', 'כל 317 הנגיעות עברו בדיקה של הבעלים'), ('סוג הפעולה (קבלה, הגבהה, התקפה)', 'נקבע לפי כלל, תוקן ביד בחלקו', f'נקבע לפי סדר הנגיעות בכל צד; {NDEC} נגיעות תוקנו ביד לפי החלטת הבעלים. במדגם שנבדק: 20/20 התקפות, 20/20 הגבהות, 14/20 קבלות'),
        ('מי זכה בכל נקודה ואיפה הכדור נחת', 'נבדק ביד', 'סומן נקודה־נקודה'), ('עמד יציב / בתנועה / קפיצה', 'נבדק ביד', '128 נגיעות בלבד'),
        ('מיקום השחקנים על המגרש', 'חישוב אוטומטי', 'מעקב וידאו ממצלמה אחת, עם תיקוני בעלים במקומות בעייתיים'), ('גובה ומסלול הכדור', 'חישוב אוטומטי', 'שחזור תלת־ממדי ממצלמה אחת'),
        ('זוויות מפרקים וכיווני גוף', 'חישוב אוטומטי', 'משלד Sapiens2; נמדד בתמונה או בהנחת גובה מפרקים קבוע'), ('שטח הגעה וכיסוי', 'מודל', 'עיגול אחיד: זמן מעוף × 1.8 מ׳ לשנייה, בלי כיוון ומהירות התנועה')]
 relt = tbl(['נתון', 'רמת ביטחון', 'הערה'], rel)
+_dec = pd.read_csv('data/contacts/owner_decisions.csv'); _dec = set(_dec[(_dec.kind == 'touch') & (_dec.field == 'action')].touch.astype(int))
+_T = T.sort_values('frame').copy(); _T['pa'] = _T.groupby('rally').action.shift(); _T['pt'] = _T.groupby('rally').team.shift()
+_a = _T[(_T.action == 'attack') & ~_T.touch.astype(int).isin(_dec)]
+SUS = _a[((_a.touch_in_possession == 2) & (_a.pa == 'reception') & (_a.pt == _a.team)) | (_a.body_part == 'chest')]
+ev('rel', [('התקפות שכדאי לבדוק: התקפה בנגיעה השנייה מיד אחרי קבלה, או התקפה בחזה', tl(SUS, lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)} · {BP.get(r.body_part, "")}'))],
+   'כאן סוג הפעולה נקבע לפי הכלל ולא נבדק ביד. אם אחת מהן היא בעצם הגבהה, היא תתוקן')
+relt += EVH.get('rel', '')
 nav = ''.join(f'<a href="#s{i}">{TT[i].rstrip("?")}</a>' for i in ORDER) + '<a href="#rel">מהימנות המדידות</a><a href="#apx">נספח</a>'
 srct = tbl(['פרק', 'קובצי מקור'], [(TT[i].rstrip('?'), f'<bdi dir="ltr">{e(SRC[i])}</bdi>') for i in ORDER + APX])
 CSS = open('scripts/report/report.css').read()

@@ -1,7 +1,6 @@
 rally,set,attack_touch,attacker,attacker_part,defending_team,outcome,conceded,moment,frame,distance,towards_net,along_net,p1_square,p2_square,p1_x,p1_y,p2_x,p2_y,landing_source,gap_source
 1,1,2.0,Hiltinho,foot,ISR,kill,True,attack,38,3.341,1.584,3.061,R2,R8,12.565,2.577,11.093,5.577,,pose joints
 1,1,2.0,Hiltinho,foot,ISR,kill,True,landing,65,2.769,2.718,0.529,R6,R5,13.632,4.426,10.914,4.955,rally_end,tracking
-2,1,4.0,Hiltinho,foot,ISR,error,False,attack,98,2.72,1.222,2.579,R5,R7,10.688,3.442,9.598,5.934,,pose joints
 3,1,9.0,Hiltinho,foot,ISR,kill,True,attack,369,3.766,3.056,2.195,R4,R5,10.069,3.024,13.122,5.231,,pose joints
 3,1,9.0,Hiltinho,foot,ISR,kill,True,landing,383,2.93,2.418,1.654,R5,R5,10.704,2.846,13.122,4.5,ball_event,tracking
 4,1,13.0,Maor_Haas,head,BRA,kill,True,attack,528,2.507,1.408,2.468,L8,L6,4.796,6.405,5.894,4.151,,pose joints
@@ -11,6 +10,7 @@ rally,set,attack_touch,attacker,attacker_part,defending_team,outcome,conceded,mo
 6,1,18.0,Maor_Haas,head,BRA,returned,False,attack,696,2.416,2.304,1.317,L5,L6,3.836,5.413,5.879,4.124,,pose joints
 6,1,19.0,Hiltinho,foot,ISR,error,False,attack,718,3.631,0.009,3.621,R1,R7,9.863,2.337,10.022,5.965,,pose joints
 7,1,22.0,Hiltinho,foot,ISR,failed_defence,True,attack,874,4.306,3.337,2.838,L6,L2,7.147,5.174,3.875,2.374,,pose joints
+7,1,23.0,Maor_Haas,foot,BRA,owner,False,attack,887,1.555,1.538,0.23,R4,R4,10.154,3.225,8.616,3.455,,
 7,1,22.0,Hiltinho,foot,ISR,failed_defence,True,landing,906,3.208,2.021,2.491,L6,L2,7.3,4.277,5.279,1.786,rally_end,tracking
 8,1,25.0,Maor_Haas,head,BRA,kill,True,attack,955,2.778,1.017,2.574,R2,R5,11.711,2.322,10.79,4.943,,pose joints
 8,1,25.0,Maor_Haas,head,BRA,kill,True,landing,1017,4.794,3.314,3.464,R3,R5,15.71,0.953,12.396,4.417,rally_end,tracking
@@ -96,9 +96,9 @@ rally,set,attack_touch,attacker,attacker_part,defending_team,outcome,conceded,mo
 33,2,201.0,Franklin,head,ISR,failed_defence,True,landing,7396,3.597,3.596,0.071,L4,L6,2.185,3.665,5.781,3.736,rally_end,tracking
 34,2,206.0,Maor_Haas,head,BRA,returned,False,attack,7469,3.169,0.25,3.023,R2,R5,11.509,2.284,11.873,5.432,,pose joints
 34,2,209.0,Franklin,head,ISR,returned,False,attack,7554,2.415,0.314,2.435,L5,L2,3.727,4.938,3.807,2.524,,pose joints
-34,2,215.0,Maor_Haas,head,BRA,returned,False,attack,7764,3.261,0.04,3.231,R2,R5,11.816,2.226,11.862,5.487,,pose joints
-34,2,216.0,Hiltinho,foot,ISR,kill,True,attack,7779,3.081,3.18,1.19,L5,L6,5.022,4.664,7.948,3.699,,pose joints
-34,2,216.0,Hiltinho,foot,ISR,kill,True,landing,7797,3.463,2.918,1.865,L5,L6,4.046,4.688,6.964,2.823,rally_end,tracking
+35,2,215.0,Maor_Haas,head,BRA,returned,False,attack,7764,3.261,0.04,3.231,R2,R5,11.816,2.226,11.862,5.487,,pose joints
+35,2,216.0,Hiltinho,foot,ISR,kill,True,attack,7779,3.081,3.18,1.19,L5,L6,5.022,4.664,7.948,3.699,,pose joints
+35,2,216.0,Hiltinho,foot,ISR,kill,True,landing,7799,3.463,2.918,1.865,L5,L6,4.046,4.688,6.964,2.823,rally_end,tracking
 36,2,223.0,Maor_Haas,head,BRA,returned,False,attack,8054,2.836,0.176,2.921,R2,R8,11.83,2.702,12.142,5.521,,pose joints
 36,2,226.0,Franklin,foot,ISR,returned,False,attack,8143,2.871,2.277,2.517,L8,L6,4.186,5.447,6.28,3.483,,pose joints
 36,2,227.0,Ron_Ben_Ishay,foot,BRA,returned,False,attack,8152,5.19,1.789,2.274,R4,R4,9.042,0.547,10.645,5.483,,pose joints
@@ -109,6 +109,8 @@ rally,set,attack_touch,attacker,attacker_part,defending_team,outcome,conceded,mo
 38,2,235.0,Franklin,head,ISR,error,False,attack,8564,3.351,0.693,3.216,R2,R8,10.797,2.621,11.521,5.893,,pose joints
 39,2,240.0,Franklin,foot,ISR,returned,False,attack,8786,2.945,2.437,1.651,R4,R8,10.216,4.146,12.568,5.919,,pose joints
 39,2,243.0,Maor_Haas,foot,BRA,returned,False,attack,8864,1.929,1.222,1.581,L5,L5,4.957,5.159,3.762,3.645,,pose joints
+39,2,245.0,Franklin,chest,ISR,returned,False,attack,8933,4.402,1.439,4.16,R2,R8,12.189,2.285,10.75,6.445,,
+39,2,246.0,Ron_Ben_Ishay,foot,BRA,returned,False,attack,8966,2.201,0.667,2.098,L6,L3,6.621,4.11,7.288,2.012,,
 39,2,249.0,Franklin,head,ISR,returned,False,attack,9052,3.49,1.373,3.39,R5,R8,12.156,3.006,10.919,6.27,,pose joints
 39,2,252.0,Ron_Ben_Ishay,foot,BRA,error,False,attack,9094,2.836,0.645,2.958,L5,L2,5.331,4.915,4.499,2.204,,pose joints
 41,2,258.0,Maor_Haas,head,BRA,returned,False,attack,9373,2.626,0.839,2.384,L8,L5,4.298,5.678,3.188,3.297,,pose joints
@@ -124,7 +126,6 @@ rally,set,attack_touch,attacker,attacker_part,defending_team,outcome,conceded,mo
 45,2,275.0,Maor_Haas,head,BRA,returned,False,attack,10274,3.283,2.493,2.252,R2,R4,12.783,2.047,10.329,4.228,,pose joints
 45,2,278.0,Hiltinho,head,ISR,returned,False,attack,10362,3.571,0.024,3.653,L5,L2,4.009,5.065,3.696,1.508,,pose joints
 45,2,281.0,Maor_Haas,shoulder,BRA,error,False,attack,10455,3.048,0.6,2.987,R2,R8,11.482,2.795,12.207,5.756,,pose joints
-46,2,283.0,Ron_Ben_Ishay,chest,BRA,error,False,attack,10582,2.375,0.39,2.421,R2,R5,11.686,2.739,12.144,5.069,,pose joints
 47,2,285.0,Maor_Haas,head,BRA,returned,False,attack,10699,3.035,0.889,2.94,R2,R5,11.331,2.319,12.406,5.157,,pose joints
 47,2,288.0,Franklin,head,ISR,returned,False,attack,10786,2.44,0.661,2.529,L5,L2,3.354,4.871,3.725,2.46,,pose joints
 47,2,291.0,Ron_Ben_Ishay,head,BRA,error,False,attack,10881,3.473,0.278,3.55,R2,R8,12.017,2.396,11.859,5.866,,pose joints

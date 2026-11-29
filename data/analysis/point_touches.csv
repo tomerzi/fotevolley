@@ -41,7 +41,7 @@ rally,set,winner,end_type,owner_category,last_player,last_team,body_part,side,ac
 43,2,BRA,landed_in,relabel,Franklin,BRA,head,,attack,3.0,3.0,winning_touch,True,True,Franklin,13.75,6.38,R9,True
 44,2,BRA,landed_in,ok,Franklin,BRA,shoulder,left,attack,2.0,2.0,winning_touch,True,True,Franklin,0.91,-0.12,L1,True
 45,2,BRA,out,out,Maor_Haas,ISR,shoulder,right,attack,3.0,3.0,losing_touch,True,True,Maor_Haas,,,,True
-46,2,BRA,out,out,Ron_Ben_Ishay,ISR,chest,,attack,2.0,2.0,losing_touch,True,True,Ron_Ben_Ishay,,,,True
+46,2,BRA,out,out,Ron_Ben_Ishay,ISR,chest,,set,2.0,2.0,losing_touch,True,True,Ron_Ben_Ishay,,,,True
 47,2,BRA,out,out,Ron_Ben_Ishay,ISR,head,,attack,3.0,3.0,losing_touch,True,True,Ron_Ben_Ishay,,,,True
 48,2,ISR,landed_in,relabel,Maor_Haas,ISR,shoulder,right,attack,3.0,3.0,winning_touch,True,True,Maor_Haas,10.62,-0.05,R1,True
 49,2,BRA,net,net_fall,Ron_Ben_Ishay,ISR,foot,right,attack,1.0,1.0,losing_touch,True,True,Ron_Ben_Ishay,,,,True

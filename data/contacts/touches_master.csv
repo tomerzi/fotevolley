@@ -281,7 +281,7 @@ touch,frame,v2_frame,time_sec,rally,set,in_play,kind,player,team,body_part,limb_
 280,10413,12146,416.52,45,2,True,player,Ron_Ben_Ishay,ISR,shoulder,right,set,,3.0,2.0,3.0,False,1.444,0.1,5.386,4.774,touch_depth,Ron_Ben_Ishay,shoulder,right,True,0.82,auto,Maor_Haas,foot,1.46,False,True,True
 281,10455,12188,418.2,45,2,True,player,Maor_Haas,ISR,shoulder,right,attack,error,3.0,3.0,3.0,False,2.349,0.08,6.778,4.045,flight_fit,Maor_Haas,chest,,True,1.0,auto,,,10.0,False,True,False
 282,10545,12348,421.8,46,2,True,player,Maor_Haas,ISR,chest,,reception,after_serve,1.0,1.0,2.0,False,1.39,0.25,2.714,1.679,flight_fit,Maor_Haas,chest,,True,1.0,auto,,,10.0,False,True,True
-283,10582,12385,423.28,46,2,True,player,Ron_Ben_Ishay,ISR,chest,,attack,error,1.0,2.0,2.0,False,1.072,0.08,7.069,3.757,flight_fit,Ron_Ben_Ishay,chest,,True,1.0,auto,,,10.0,False,True,True
+283,10582,12385,423.28,46,2,True,player,Ron_Ben_Ishay,ISR,chest,,set,owner,1.0,2.0,2.0,True,1.072,0.08,7.069,3.757,flight_fit,Ron_Ben_Ishay,chest,,True,1.0,auto,,,10.0,False,True,True
 284,10662,12486,426.48,47,2,True,player,Ron_Ben_Ishay,ISR,chest,,set,owner,1.0,1.0,2.0,True,1.474,0.25,5.014,2.664,flight_fit,Ron_Ben_Ishay,chest,,True,1.0,auto,,,10.0,False,True,True
 285,10699,12523,427.96,47,2,True,player,Maor_Haas,ISR,head,,attack,returned,1.0,2.0,2.0,False,2.582,0.08,6.976,3.281,flight_fit,Maor_Haas,head,,True,1.0,auto,,,10.0,False,True,True
 286,10712,12536,428.48,47,2,True,player,Franklin,BRA,head,,reception,after_attack,2.0,1.0,3.0,False,1.684,0.08,12.017,2.021,flight_fit,Franklin,head,,True,1.0,auto,,,10.0,False,True,True

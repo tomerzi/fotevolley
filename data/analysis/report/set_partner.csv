@@ -70,6 +70,7 @@ touch,rally,setter,partner,team,body_part,success,quality,distance_m,partner_nea
 274.0,45,Ron_Ben_Ishay,Maor_Haas,ISR,chest,1.0,to_attack,1.82,-1.33,1.24,3.21,37.7,5.2
 277.0,45,Franklin,Hiltinho,BRA,chest,1.0,to_attack,3.64,-1.24,3.42,3.02,133.8,156.1
 280.0,45,Ron_Ben_Ishay,Maor_Haas,ISR,shoulder,1.0,to_attack,3.43,-0.75,3.34,3.38,69.7,7.7
+283.0,46,Ron_Ben_Ishay,Maor_Haas,ISR,chest,0.0,lost,3.5,-3.13,1.55,4.03,13.1,13.3
 284.0,47,Ron_Ben_Ishay,Maor_Haas,ISR,chest,1.0,to_attack,3.24,-2.24,2.35,5.08,46.2,0.2
 287.0,47,Hiltinho,Franklin,BRA,chest,1.0,to_attack,0.88,-0.48,0.73,4.61,24.2,32.4
 290.0,47,Maor_Haas,Ron_Ben_Ishay,ISR,chest,1.0,to_attack,2.2,-0.73,2.08,3.9,41.5,29.2

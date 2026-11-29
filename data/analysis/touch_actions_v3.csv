@@ -304,7 +304,7 @@ touch,frame,time_sec,rally,set,player,team,body_part,in_play,action,subtype,infe
 281.0,10455,418.2,45,2,Maor_Haas,ISR,shoulder,True,attack,error,False,3.0,3.0,3.0,False
 ,10507,420.28,46,2,,BRA,,True,serve,inferred,True,0.0,1.0,1.0,False
 282.0,10545,421.8,46,2,Maor_Haas,ISR,chest,True,reception,after_serve,False,1.0,1.0,2.0,False
-283.0,10582,423.28,46,2,Ron_Ben_Ishay,ISR,chest,True,attack,error,False,1.0,2.0,2.0,False
+283.0,10582,423.28,46,2,Ron_Ben_Ishay,ISR,chest,True,set,owner,False,1.0,2.0,2.0,True
 ,10627,425.08,47,2,,BRA,,True,serve,inferred,True,0.0,1.0,1.0,False
 284.0,10662,426.48,47,2,Ron_Ben_Ishay,ISR,chest,True,set,owner,False,1.0,1.0,2.0,True
 285.0,10699,427.96,47,2,Maor_Haas,ISR,head,True,attack,returned,False,1.0,2.0,2.0,False

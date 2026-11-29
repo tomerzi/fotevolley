@@ -236,8 +236,8 @@ touch,frame,v2_frame,time_sec,rally,set,player,team,body_part,limb_side,action,a
 279.0,10382,12115.0,415.28,45,2,Maor_Haas,ISR,head,,reception,after_attack,3.0,1.0,3.0,Ron_Ben_Ishay,False,True,False,False,1.0,to_attack,out
 280.0,10413,12146.0,416.52,45,2,Ron_Ben_Ishay,ISR,shoulder,right,set,,3.0,2.0,3.0,Maor_Haas,False,True,False,False,1.0,to_attack,out
 281.0,10455,12188.0,418.2,45,2,Maor_Haas,ISR,shoulder,right,attack,error,3.0,3.0,3.0,,True,True,True,False,0.0,lost,out
-282.0,10545,12348.0,421.8,46,2,Maor_Haas,ISR,chest,,reception,after_serve,1.0,1.0,2.0,Ron_Ben_Ishay,False,True,False,False,1.0,to_attack,out
-283.0,10582,12385.0,423.28,46,2,Ron_Ben_Ishay,ISR,chest,,attack,error,1.0,2.0,2.0,,True,True,True,False,0.0,lost,out
+282.0,10545,12348.0,421.8,46,2,Maor_Haas,ISR,chest,,reception,after_serve,1.0,1.0,2.0,Ron_Ben_Ishay,False,True,False,False,1.0,kept,out
+283.0,10582,12385.0,423.28,46,2,Ron_Ben_Ishay,ISR,chest,,set,owner,1.0,2.0,2.0,,True,True,True,False,0.0,lost,out
 284.0,10662,12486.0,426.48,47,2,Ron_Ben_Ishay,ISR,chest,,set,owner,1.0,1.0,2.0,Maor_Haas,False,True,False,False,1.0,to_attack,out
 285.0,10699,12523.0,427.96,47,2,Maor_Haas,ISR,head,,attack,returned,1.0,2.0,2.0,Franklin,False,True,False,False,1.0,returned,out
 286.0,10712,12536.0,428.48,47,2,Franklin,BRA,head,,reception,after_attack,2.0,1.0,3.0,Hiltinho,False,True,False,False,1.0,to_attack,out

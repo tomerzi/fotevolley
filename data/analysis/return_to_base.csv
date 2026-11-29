@@ -166,7 +166,7 @@ touch,frame,rally,set,player,team,action,body_part,dist_from_base_m,min_dist_m,r
 278,10362,45,2,Hiltinho,BRA,attack,head,2.48,0.08,1.44,False,rally_end
 280,10413,45,2,Ron_Ben_Ishay,ISR,set,shoulder,0.75,0.74,0.0,False,rally_end
 281,10455,45,2,Maor_Haas,ISR,attack,shoulder,2.27,2.27,1.88,True,rally_end
-283,10582,46,2,Ron_Ben_Ishay,ISR,attack,chest,2.89,1.49,1.6,True,rally_end
+283,10582,46,2,Ron_Ben_Ishay,ISR,set,chest,2.89,1.49,1.6,True,rally_end
 284,10662,47,2,Ron_Ben_Ishay,ISR,set,chest,2.73,1.34,5.84,True,own_touch
 285,10699,47,2,Maor_Haas,ISR,attack,head,1.65,0.27,2.84,False,own_touch
 287,10755,47,2,Hiltinho,BRA,set,chest,4.59,0.44,3.88,False,rally_end

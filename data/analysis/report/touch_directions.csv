@@ -237,7 +237,7 @@ touch,frame,rally,player,team,action,body_part,success,head,chest,knees,feet,twi
 280.0,10413,45,Ron_Ben_Ishay,ISR,set,shoulder,1.0,94.2,4.5,33.4,43.7,89.7
 281.0,10455,45,Maor_Haas,ISR,attack,shoulder,0.0,76.8,23.7,51.7,53.7,53.1
 282.0,10545,46,Maor_Haas,ISR,reception,chest,1.0,88.2,5.6,12.8,24.9,82.6
-283.0,10582,46,Ron_Ben_Ishay,ISR,attack,chest,0.0,100.8,111.2,,,10.4
+283.0,10582,46,Ron_Ben_Ishay,ISR,set,chest,0.0,100.8,111.2,,,10.4
 284.0,10662,47,Ron_Ben_Ishay,ISR,set,chest,1.0,106.1,48.0,10.0,3.7,102.4
 285.0,10699,47,Maor_Haas,ISR,attack,head,1.0,5.6,25.5,23.3,20.4,19.9
 286.0,10712,47,Franklin,BRA,reception,head,1.0,1.4,36.1,21.5,46.6,45.2
