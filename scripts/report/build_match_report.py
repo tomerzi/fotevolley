@@ -100,7 +100,7 @@ S = []
 # ---------------------------------------------------------------- 0 summary
 won = OC.winner.value_counts().to_dict(); sets = OC.groupby('set')[['ISR_on_court', 'BRA_on_court']].last()
 nt = len(T); dur = OC.duration_sec.sum()
-kp = [('נקודות שנותחו', f"{len(OC)}", 'כל הנקודות שצולמו'), ('נגיעות בכדור', f'{nt}', 'כל אחת נבדקה ביד'),
+kp = [('נקודות שנותחו', f"{len(OC)}", 'כל הנקודות שצולמו'), ('נגיעות בכדור', f'{nt}', 'השחקן וחלק הגוף נבדקו ביד בכל אחת'),
       ('זמן משחק נטו', f'{dur / 60:.1f} דק׳', f'ממוצע {dur / len(OC):.1f} שניות לנקודה'), ('נקודות לפי מערכה', ' · '.join(f'<bdi dir="ltr">{int(r.ISR_on_court)}–{int(r.BRA_on_court)}</bdi>' for r in sets.itertuples()), 'ישראל–ברזיל בכל מערכה, לפי הספירה על המגרש')]
 kpis = '<div class="kpis">' + ''.join(f'<div class="k"><div class="kl">{a}</div><div class="kv">{b}</div><div class="ks">{c}</div></div>' for a, b, c in kp) + '</div>'
 
