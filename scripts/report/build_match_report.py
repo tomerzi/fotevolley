@@ -323,7 +323,8 @@ for r in OC.itertuples():
     pts += (f'<button type="button" class="pt {r.winner}" id="pt{int(r.rally)}" data-n="{int(r.rally)}" data-w="{TN[r.winner]}" data-s="ישראל {int(r.ISR_on_court)}, ברזיל {int(r.BRA_on_court)}" data-set="{int(r.set)}"' + ('' if has else ' disabled title="אין סרטון לנקודה הזאת"') + f'>{int(r.rally)}</button>')
 first = next(int(r.rally) for r in OC.itertuples() if os.path.exists(f'{VD}/p{int(r.rally)}.web.mp4')) if any(os.path.exists(f'{VD}/p{int(r.rally)}.web.mp4') for r in OC.itertuples()) else 1
 video = f'''<section id="video" class="vsec"><div class="sh"><h2>כל המשחק בסרטון, נקודה אחרי נקודה</h2></div>
-<p class="lead">בוחרים נקודה וצופים בה עם הניתוח מצויר על המגרש. כשנקודה נגמרת, הבאה מתחילה לבד.</p>
+<p class="lead">כל 59 הנקודות מתנגנות ברצף כסרטון אחד של כ־43 דקות: כשנקודה נגמרת, הבאה מתחילה לבד. אפשר גם לקפוץ ישר לנקודה מסוימת.</p>
+<p><button type="button" class="pall" id="pall">▶ נגן את כל המשחק מההתחלה</button></p>
 <div class="vbox"><video id="vid" controls playsinline preload="metadata" src="video/p{first}.mp4"></video></div>
 <p class="vnow" id="vnow" aria-live="polite"></p>
 <div class="pts" id="pts" role="group" aria-label="בחירת נקודה">{pts}</div>
@@ -331,7 +332,7 @@ video = f'''<section id="video" class="vsec"><div class="sh"><h2>כל המשחק
 <details><summary>איך לקרוא את הסרטון</summary><ul class="how"><li><b>LIVE</b>: המשחק רץ במהירות רגילה, עם שמות השחקנים והכדור.</li><li><b>TECHNIQUE</b>: רגע לפני נגיעה ובזמן שלה. על השחקן מסומנים כיוון הראש (מניפה), החזה (משטח), הברכיים (חץ) וכפות הרגליים, והנגיעה מוצגת בשלושה שלבים: הכנה, מגע והתאוששות.</li><li><b>TACTICS</b>: כשהתקפה באוויר. רואים לאן כל מגן מספיק להגיע, איזה שטח נשאר פנוי (באדום) ולאן הכדור הולך.</li><li>בפינה: מפת חום שמראה איפה כל קבוצה שהתה מתחילת הנקודה.</li></ul></details></section>'''
 JS = '''<script>(function(){var v=document.getElementById('vid'),now=document.getElementById('vnow'),bs=[].slice.call(document.querySelectorAll('.pt:not([disabled])'));
 function pick(b,play){bs.forEach(function(x){x.classList.toggle('on',x===b)});v.src='video/p'+b.dataset.n+'.mp4';now.textContent='נקודה '+b.dataset.n+' · מערכה '+b.dataset.set+' · זכתה '+b.dataset.w+' · התוצאה אחריה: '+b.dataset.s;if(play){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
-bs.forEach(function(b){b.addEventListener('click',function(){pick(b,true)})});v.addEventListener('ended',function(){var i=bs.findIndex(function(x){return x.classList.contains('on')});if(i>=0&&i<bs.length-1)pick(bs[i+1],true)});if(bs.length)pick(bs[0],false)})();</script>'''
+bs.forEach(function(b){b.addEventListener('click',function(){pick(b,true)})});v.addEventListener('ended',function(){var i=bs.findIndex(function(x){return x.classList.contains('on')});if(i>=0&&i<bs.length-1)pick(bs[i+1],true)});var pa=document.getElementById('pall');if(pa)pa.addEventListener('click',function(){if(bs.length){pick(bs[0],true);v.scrollIntoView({block:'center'})}});if(bs.length)pick(bs[0],false)})();</script>'''
 ORDER = [10, 7, 4, 12, 1, 2, 5, 8, 9, 6, 3, 11, 13, 14, 15]
 # ---------------------------------------------------------------- reliability table
 rel = [('מי נגע בכדור ובאיזה חלק גוף', 'נבדק ביד', 'כל 317 הנגיעות עברו בדיקה של הבעלים'), ('סוג הפעולה (קבלה, הגבהה, התקפה)', 'נבדק ביד בחלקו', 'כלל שלוש הנגיעות + החלטות הבעלים; במדגם: 20/20 התקפות, 20/20 הגבהות, 14/20 קבלות'),
