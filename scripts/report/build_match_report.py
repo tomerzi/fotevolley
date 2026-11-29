@@ -41,17 +41,27 @@ def bar(v, vmax, team=None, label=None):
     return f'<span class="bar"><span class="fill {team or "n"}" style="width:{w:.0f}%"></span></span><span class="bv">{label if label is not None else n1(v)}</span>'
 
 
+def more(label, inner):
+    return f'<details><summary>{label}</summary>{inner}</details>'
+
+
+def kn(k, n):
+    return f'{int(k)} מתוך {int(n)} ({pct(k, n)})'
+
+
 def who(p):
     return f'<span class="dot {TEAM[p]}"></span>{PN[p]}'
 
 
-TT = {1: 'כמה מהמגרש השחקנים מכסים?', 2: 'כמה רחוק השותפים עומדים זה מזה?', 3: 'איך הגוף נראה בנגיעת חזה?', 4: 'איפה עשינו נקודות ואיפה ספגנו?', 5: 'באיזה חלק גוף הושגו הנקודות?', 6: 'כמה נגיעות היו בכל חלק גוף?', 7: 'כמה מהנגיעות מצליחות, ואיזו קבלה הכי בטוחה?', 8: 'כמה טובות ההגבהות?', 9: 'השחקן עמד יציב או הגיע בתנועה?', 10: 'איך איבדנו נקודות?', 11: 'איפה כל שחקן עומד בכל שלב של המהלך?', 12: 'איפה הכדור נחת בסוף כל נקודה?', 13: 'כמה מהר חוזרים לעמדה?', 14: 'לאן הגוף פונה בזמן הנגיעה?', 15: 'עוד נתונים: הרגל בהגבהה ומהירות ההגעה לכדור'}
-SEC = {}
+TT = {1: 'איפה השחקנים שוהים, וכמה מהחצי בהישג שלהם?', 2: 'כמה רחוק השותפים עומדים זה מזה?', 3: 'איך הגוף נראה בנגיעת חזה?', 4: 'איפה נחתו הכדורים שהכריעו נקודה?', 5: 'באיזה חלק גוף הושגו הנקודות?', 6: 'כמה נגיעות היו בכל חלק גוף?', 7: 'מה קרה אחרי כל קבלה, הגבהה והתקפה?', 8: 'כמה זמן ההגבהה באוויר, ולאיזה גובה?', 9: 'השחקן עמד יציב או הגיע בתנועה?', 10: 'איך הסתיימו הנקודות שהפסדנו?', 11: 'איפה כל שחקן שוהה בכל שלב של המהלך?', 12: 'איפה הכדור נחת בסוף כל נקודה?', 13: 'כמה מהר חוזרים לקרבת המיקום הממוצע?', 14: 'לאן הגוף פונה בזמן הנגיעה?', 15: 'עוד נתונים: הרגל בהגבהה ומהירות ההגעה לכדור'}
+SEC = {}; SRC = {}; APX = [6, 9, 3, 13, 14, 15]                     # APX: chapters that open from the appendix
 
 
 def sec(i, title, lead, body, src, level):
     chip = {'v': ('נבדק ביד', 'ok'), 'e': ('חישוב אוטומטי', 'est'), 'm': ('חלקו נבדק ביד', 'mix')}[level]
-    SEC[i] = f'<section id="s{i}"><div class="sh"><h2>{TT[i]}</h2><span class="chip {chip[1]}">{chip[0]}</span></div><p class="lead">{lead}</p>{body}<p class="src">קובצי המקור: {src}</p></section>'
+    SRC[i] = src
+    if i in APX: SEC[i] = f'<details class="apx" id="s{i}"><summary><span class="at">{TT[i]}</span><span class="chip {chip[1]}">{chip[0]}</span></summary><p class="lead">{lead}</p>{body}</details>'
+    else: SEC[i] = f'<section id="s{i}"><div class="sh"><h2>{TT[i]}</h2><span class="chip {chip[1]}">{chip[0]}</span></div><p class="lead">{lead}</p>{body}</section>'
     return ''
 
 
@@ -118,66 +128,71 @@ for tm in ('ISR', 'BRA'):
     g = CV[CV.defending == tm]; o = g[g.open]; c = g[~g.open]
     crow.append((f'<span class="dot {tm}"></span>{TN[tm]} מגינה', len(g), bar(g.pct.mean(), 100, tm, f'{g.pct.mean():.0f}%'), f'{len(o)} ({pct(len(o), len(g))})', f'{pct(o.conceded.sum(), len(o))} ({int(o.conceded.sum())}/{len(o)})', f'{pct(c.conceded.sum(), len(c))} ({int(c.conceded.sum())}/{len(c)})'))
 oall, call = CV[CV.open], CV[~CV.open]
-lead = (f"כל שחקן נמצא רוב הזמן באזור קטן מאוד: חצי מהזמן הוא בתוך שטח של {summ.area50_m2.min():.0f} עד {summ.area50_m2.max():.0f} מ״ר, בערך בגודל של חדר קטן. "
-        f"כשהיריב תוקף, שני המגנים יחד מספיקים להגיע רק ל-{CV.pct.mean():.0f}% מהחצי שלהם. כשהכדור נשלח למקום שאף מגן לא מספיק להגיע אליו, {pct(oall.conceded.sum(), len(oall))} מההתקפות נגמרו בנקודה. "
-        f"כשהוא נשלח למקום שמגן כן מגיע אליו, רק {pct(call.conceded.sum(), len(call))}.")
+lead = (f"חצי מהזמן כל שחקן נמצא בתוך שטח של {summ.area50_m2.min():.0f} עד {summ.area50_m2.max():.0f} מ״ר. "
+        f"כיסוי משוער לפי מודל: ברגע התקפה של היריב, שני המגנים יחד בהישג של כ-{CV.pct.mean():.0f}% מהחצי שלהם ({len(CV)} התקפות). "
+        f"מתוך {len(oall)} התקפות לשטח שמחוץ להישג לפי המודל, {int(oall.conceded.sum())} נגמרו בנקודה ({pct(oall.conceded.sum(), len(oall))}). מתוך {len(call)} התקפות לשטח שבהישג, {int(call.conceded.sum())} נגמרו בנקודה ({pct(call.conceded.sum(), len(call))}).")
 body = ('<h3>מפת חום לכל שחקן, כל המשחק</h3><p class="cap">מבט מלמעלה על חצי המגרש של השחקן, מנקודת המבט שלו: הרשת למעלה, השמאל שלו בשמאל. כהה יותר = יותר זמן.</p>' + maps +
         tbl(['שחקן', 'השטח שבו הוא נמצא חצי מהזמן', 'השטח שבו הוא נמצא כמעט תמיד (90%)', 'מרחק ממוצע מהרשת', 'זמן בחצי השמאלי'], rows) +
-        '<h3>כיסוי בזמן התקפה של היריב</h3><p class="cap">שטח הגעה של מגן = זמן הכדור באוויר × 1.8 מ׳ לשנייה, מהמקום שבו עמד ברגע ההתקפה.</p>' +
-        tbl(['', 'התקפות שנמדדו', 'כיסוי ממוצע של החצי', 'כדור לשטח פנוי', 'נקודה כשהשטח פנוי', 'נקודה כשהשטח מכוסה'], crow, f'נמדדו {len(CV)} התקפות שבהן ידוע לאן הכדור הגיע. 1.8 מ׳ לשנייה הוא ערך טיפוסי מהירות המגנים ב-82 התקפות שהוחזרו.'))
+        '<h3>כיסוי משוער בזמן התקפה של היריב</h3><p class="cap">זהו מודל ולא מדידה. שטח הגעה של מגן = זמן הכדור באוויר × 1.8 מ׳ לשנייה, מהמקום שבו עמד ברגע ההתקפה.</p>' +
+        tbl(['', 'התקפות שנמדדו', 'כיסוי משוער של החצי (מודל)', 'כדור לשטח פנוי', 'נקודה כשהשטח פנוי', 'נקודה כשהשטח מכוסה'], crow, f'נמדדו {len(CV)} התקפות שבהן ידוע לאן הכדור הגיע. 1.8 מ׳ לשנייה הוא ערך טיפוסי מהירות המגנים ב-82 התקפות שהוחזרו.'))
 S.append(sec(1, 'שטח כיסוי ומפת חום', lead, body, 'phase_heatmaps.json, player_positions_v3.csv, touch_outcomes.csv, point_landings.csv', 'e'))
 
 # ---------------------------------------------------------------- 2 distances
 at = TS[TS.moment == 'attack']; rows = []
 for tm in ('ISR', 'BRA'):
     g = at[at.defending_team == tm]; c, k = g[g.conceded], g[~g.conceded]
-    rows.append((f'<span class="dot {tm}"></span>{TN[tm]}', len(g), bar(g.distance.median(), 6, tm, n1(g.distance.median(), 2, ' מ׳')), f'{n1(k.distance.median(), 2, " מ׳")} ({len(k)})', f'{n1(c.distance.median(), 2, " מ׳")} ({len(c)})', n1(g.towards_net.median(), 2, ' מ׳'), n1(g.along_net.median(), 2, ' מ׳')))
+    rows.append((f'<span class="dot {tm}"></span>{TN[tm]}', len(g), bar(g.distance.median(), 6, tm, n1(g.distance.median(), 1, ' מ׳')), f'{n1(k.distance.median(), 1, " מ׳")} ({len(k)})', f'{n1(c.distance.median(), 1, " מ׳")} ({len(c)})', n1(g.towards_net.median(), 1, ' מ׳'), n1(g.along_net.median(), 1, ' מ׳')))
 fr = []
 for tm in ('ISR', 'BRA'):
     g = FP[FP.team == tm]; w, l = g[g.result == 'won'], g[g.result == 'lost']
-    fr.append((f'<span class="dot {tm}"></span>{TN[tm]}', f'{n1(w.distance.median(), 2, " מ׳")} ({len(w)})', f'{n1(l.distance.median(), 2, " מ׳")} ({len(l)})', n1(l.depth_gap.median(), 2, ' מ׳'), n1(l.lateral_gap.median(), 2, ' מ׳')))
+    fr.append((f'<span class="dot {tm}"></span>{TN[tm]}', f'{n1(w.distance.median(), 1, " מ׳")} ({len(w)})', f'{n1(l.distance.median(), 1, " מ׳")} ({len(l)})', n1(l.depth_gap.median(), 1, ' מ׳'), n1(l.lateral_gap.median(), 1, ' מ׳')))
 cdm = CD[~CD.uncertain].groupby('loser').distance_m.agg(['median', 'count'])
-sp = [(who(p), len(g), n1(g.distance_m.median(), 2, ' מ׳'), pct((g.partner_nearer_net_m > 0.3).sum(), len(g)), n1(g.partner_side_m.median(), 2, ' מ׳'), n1(g.partner_chest_from_setter.median(), 0, '°')) for p in PL for g in [SP[SP.setter == p]]]
+sp = [(who(p), len(g), n1(g.distance_m.median(), 1, ' מ׳'), pct((g.partner_nearer_net_m > 0.3).sum(), len(g)), n1(g.partner_side_m.median(), 1, ' מ׳'), n1(g.partner_chest_from_setter.median(), 0, '°')) for p in PL for g in [SP[SP.setter == p]]]
 allc, allk = at[at.conceded].distance.median(), at[~at.conceded].distance.median()
 ic, ik = at[(at.defending_team == 'ISR') & at.conceded].distance.median(), at[(at.defending_team == 'ISR') & ~at.conceded].distance.median()
-lead = (f"כשהיריב תוקף, שני המגנים עומדים בדרך כלל {at.distance.median():.1f} מ׳ זה מזה. בהתקפות שנגמרו בנקודה הם עמדו רחוק יותר ({allc:.1f} מ׳), ובהתקפות שהצליחו להחזיר הם עמדו קרוב יותר ({allk:.1f} מ׳). "
-        f"אצל ישראל זה בולט: {ic:.1f} מ׳ כשספגו נקודה, לעומת {ik:.1f} מ׳ כשהחזירו את הכדור.")
-body = ('<h3>מרחק בין שני המגנים ברגע ההתקפה</h3>' + tbl(['קבוצה מגינה', 'התקפות', 'מרחק טיפוסי', 'כשההתקפה הוחזרה (n)', 'כשספגו נקודה (n)', 'פער לכיוון הרשת', 'פער לרוחב'], rows) +
-        '<h3>מרחק בין השותפים בסוף הנקודה</h3>' + tbl(['קבוצה', 'בנקודות שניצחה (n)', 'בנקודות שהפסידה (n)', 'פער קדימה–אחורה בהפסד', 'פער לרוחב בהפסד'], fr) +
-        '<h3>איך השותף עומד בזמן ההגבהה</h3><p class="cap">ברגע שהשחקן מגביה: איפה השותף שלו (שעומד לתקוף) ולאן החזה שלו פונה.</p>' +
-        tbl(['מגביה', 'הגבהות', 'מרחק מהשותף', 'השותף קרוב יותר לרשת', 'פער לרוחב', 'החזה של השותף מהמגביה'], sp, 'זווית 0° = החזה של השותף פונה ישר אל המגביה.'))
+ai = at[at.defending_team == 'ISR']
+lead = (f"ברגע התקפה של היריב, המרחק הטיפוסי בין שני המגנים היה {at.distance.median():.1f} מ׳ ({len(at)} התקפות). בהתקפות שנגמרו בנקודה: {allc:.1f} מ׳ ({int(at.conceded.sum())} התקפות); בהתקפות שהוחזרו: {allk:.1f} מ׳ ({int((~at.conceded).sum())}). "
+        f"אצל ישראל: {ic:.1f} מ׳ ({int(ai.conceded.sum())}) לעומת {ik:.1f} מ׳ ({int((~ai.conceded).sum())}). המיקומים הם אומדן ממצלמה אחת, וההפרשים קטנים ביחס לדיוק שלו.")
+body = ('<h3>מרחק בין שני המגנים ברגע ההתקפה</h3>' + tbl(['קבוצה מגינה', 'התקפות', 'מרחק טיפוסי', 'כשההתקפה הוחזרה (מקרים)', 'כשנגמרה בנקודה (מקרים)', 'פער לכיוון הרשת', 'פער לרוחב'], rows) +
+        more('מרחק בין השותפים בסוף הנקודה', tbl(['קבוצה', 'בנקודות שניצחה (מקרים)', 'בנקודות שהפסידה (מקרים)', 'פער קדימה–אחורה בהפסד', 'פער לרוחב בהפסד'], fr)) +
+        more('איך השותף עומד בזמן ההגבהה', '<p class="cap">ברגע שהשחקן מגביה: איפה השותף שלו (שעומד לתקוף) ולאן החזה שלו פונה. אומדן ממצלמה אחת.</p>' +
+             tbl(['מגביה', 'הגבהות', 'מרחק מהשותף', 'השותף קרוב יותר לרשת', 'פער לרוחב', 'החזה של השותף מהמגביה'], sp, 'זווית 0° = החזה של השותף פונה ישר אל המגביה.')))
 S.append(sec(2, 'מרחקים בין שחקנים', lead, body, 'team_spacing_v3.csv, formation_points.csv, conceded_partner_distance.csv, report/set_partner.csv', 'e'))
 
 # ---------------------------------------------------------------- 3 chest
 ch = TB[(TB.body_part == 'chest') & TB.in_play].merge(DR[['touch', 'head', 'chest', 'knees', 'twist']], on='touch', how='left'); rows = []
 for p in PL:
     g = ch[ch.player == p]; kl = g[g.knee_l_ok].knee_l; kr = g[g.knee_r_ok].knee_r; tl = g[g.trunk_lean_ok].trunk_lean
-    rows.append((who(p), len(g), n1(pd.concat([kl, kr]).median(), 0, '°'), n1(tl.median(), 0, '°'), n1(g.chest.median(), 0, '°'), n1(g.knees.median(), 0, '°'), n1(CP.at[p, 'stance_m'], 2, ' מ׳'), n1(CP.at[p, 'ball_height_m'], 2, ' מ׳'), f"{CP.at[p, 'both_feet_planted_pct']:.0f}%", f"{CP.at[p, 'point_won_pct']:.0f}%"))
-lead = (f"בנגיעת חזה השחקנים עומדים כמעט זקופים. הברכיים כמעט ישרות ({pd.concat([ch[ch.knee_l_ok].knee_l, ch[ch.knee_r_ok].knee_r]).median():.0f}° מתוך 180°), "
-        f"והגוף נוטה מעט לאחור ({ch[ch.trunk_lean_ok].trunk_lean.median():.0f}°) כדי לרכך את הכדור. הרגליים פתוחות ברוחב של {CP.stance_m.min():.2f} עד {CP.stance_m.max():.2f} מ׳. בדקנו {len(ch)} נגיעות חזה.")
+    rows.append((who(p), len(g), n1(pd.concat([kl, kr]).median(), 0, '°'), n1(tl.median(), 0, '°'), n1(g.chest.median(), 0, '°'), n1(g.knees.median(), 0, '°'), n1(CP.at[p, 'stance_m'], 1, ' מ׳'), n1(CP.at[p, 'ball_height_m'], 1, ' מ׳'), f"{CP.at[p, 'both_feet_planted_pct']:.0f}%", f"{CP.at[p, 'point_won_pct']:.0f}%"))
+lead = (f"ב-{len(ch)} נגיעות החזה שנמדדו, זווית הברך הטיפוסית הייתה {pd.concat([ch[ch.knee_l_ok].knee_l, ch[ch.knee_r_ok].knee_r]).median():.0f}° (180° = רגל ישרה), "
+        f"ונטיית הגו לאחור {ch[ch.trunk_lean_ok].trunk_lean.median():.0f}°. המרחק בין הרגליים: {CP.stance_m.min():.1f} עד {CP.stance_m.max():.1f} מ׳. כל הערכים הם אומדן ממצלמה אחת.")
 body = tbl(['שחקן', 'נגיעות חזה', 'זווית ברך', 'נטיית גו לאחור', 'חזה מהרשת', 'ברכיים מהרשת', 'מרחק בין הרגליים', 'גובה הכדור', 'שתי רגליים על הקרקע', 'הקבוצה זכתה בנקודה'], rows,
-           'זווית ברך 180° = רגל ישרה. הזוויות נמדדות בתמונה ממצלמה אחת, ולכן הן הערכה; שורות שבהן המפרק לא זוהה היטב לא נכללות.')
+           'זווית ברך 180° = רגל ישרה. הזוויות וגובה הכדור הם אומדן ממצלמה אחת; שורות שבהן המפרק לא זוהה היטב לא נכללות.')
 S.append(sec(3, 'זוויות הגוף בנגיעת חזה', lead, body, 'touch_body.csv, chest_profile_by_player.csv, chest_stance_v3.csv, report/touch_directions.csv', 'e'))
 
 # ---------------------------------------------------------------- 4 where points were scored / conceded
 inc = LD[(LD.kind == 'in_court') & LD.depth.notna()]; figs = ''
 for tm in ('ISR', 'BRA'):
-    g = inc[(inc.winner == tm) & (inc.landed_on == 'loser')]; figs += grid9(g.groupby(['depth', 'lane']).size().to_dict(), tm, f'{TN[tm]} עשתה נקודות ({len(g)} כדורים שנחתו אצל היריב)')
+    g = inc[(inc.winner == tm) & (inc.landed_on == 'loser')]; figs += grid9(g.groupby(['depth', 'lane']).size().to_dict(), tm, f'{TN[tm]}: {len(g)} כדורים שנחתו אצל היריב והכריעו נקודה')
 kinds = LD.groupby(['winner', 'kind']).size().unstack(fill_value=0)
 rows = [(f'<span class="dot {tm}"></span>{TN[tm]} זכתה', int(kinds.loc[tm].sum()), int(kinds.at[tm, 'in_court']) if 'in_court' in kinds else 0, int(kinds.at[tm, 'out']) if 'out' in kinds else 0, int(kinds.at[tm, 'net']) if 'net' in kinds else 0) for tm in ('ISR', 'BRA')]
 top = {tm: inc[(inc.winner == tm) & (inc.landed_on == 'loser')].groupby(['depth', 'lane']).size() for tm in ('ISR', 'BRA')}
 DH = {'net': 'ליד הרשת', 'mid': 'באמצע העומק', 'base': 'ליד קו הבסיס'}; LH = {'left': 'בשמאל', 'mid': 'במרכז', 'right': 'בימין'}
 tp = lambda tm: f"{DH[top[tm].idxmax()[0]]} {LH[top[tm].idxmax()[1]]} ({int(top[tm].max())} מתוך {int(top[tm].sum())})"
-lead = f"רוב הכדורים שהכריעו נקודה נחתו קרוב לרשת. ישראל עשתה הכי הרבה נקודות {tp('ISR')}. ברזיל עשתה הכי הרבה נקודות {tp('BRA')}, וזה האזור שישראל צריכה לשמור עליו טוב יותר."
+lead = f"מוצגות כאן רק נחיתות שהכריעו נקודה, לא כלל ההתקפות. מהכדורים שישראל הנחיתה במגרש של ברזיל, הריבוע עם הכי הרבה נחיתות היה {tp('ISR')}. מהכדורים שברזיל הנחיתה במגרש של ישראל: {tp('BRA')}."
 body = ('<p class="cap">חצי המגרש של הקבוצה שספגה, מנקודת המבט שלה: הרשת למעלה. המספר = כמה נקודות נחתו בריבוע.</p><div class="hrow">' + figs + '</div>' +
-        tbl(['', 'נקודות', 'הכדור נחת במגרש', 'הכדור יצא החוצה', 'רשת'], rows, 'מיקום הנחיתה סומן ידנית בכל נקודה. "יצא החוצה" ו"רשת" הן טעויות של הקבוצה שהפסידה את הנקודה.'))
+        tbl(['', 'נקודות', 'הכדור נחת במגרש', 'הכדור יצא החוצה', 'רשת'], rows, 'מיקום הנחיתה סומן ידנית בכל נקודה. ב"יצא החוצה" וב"רשת" הנגיעה האחרונה הייתה של הקבוצה שהפסידה את הנקודה.'))
 S.append(sec(4, 'איפה עשו נקודות ואיפה קיבלו', lead, body, 'point_landings.csv, point_end_verified.csv', 'v'))
 
 # ---------------------------------------------------------------- 5 body part of the point + 6 touches per part
 wt = PT[PT.kind == 'winning_touch']; lt = PT[PT.kind == 'losing_touch']; parts = [b for b in BP if b in set(T.body_part)]
 rows = [(f'<span class="dot {tm}"></span>{TN[tm]}', len(g)) + tuple(int((g.body_part == b).sum()) or '' for b in parts) for tm in ('ISR', 'BRA') for g in [wt[wt.last_team == tm]]]
 wtop = wt.body_part.value_counts()
-lead = f"{len(wt)} נקודות נגמרו במכה מנצחת, ו-{len(lt)} נגמרו בטעות של הקבוצה שהפסידה. כמעט כל המכות המנצחות היו ב{BP[wtop.index[0]]} ({int(wtop.iloc[0])}) או ב{BP[wtop.index[1]]} ({int(wtop.iloc[1])})."
+miss = sorted(set(OC.rally) - set(PT.rally)); notag = [r for r in miss if not (T.rally == r).any()]; unk = [r for r in miss if r not in notag]
+MISS = (f"{len(miss)} נקודות ({', '.join(str(int(r)) for r in miss)}) לא נכללות בספירה הזאת: " + (f"בנקודות {' ו-'.join(str(int(r)) for r in unk)} הנגיעה האחרונה לא סווגה" if unk else '') +
+        (f", ובנקודה {', '.join(str(int(r)) for r in notag)} לא תויגו נגיעות" if notag else '') + '.') if miss else ''
+lead = (f"מתוך {len(OC)} נקודות, ב-{len(wt)} הנגיעה האחרונה הייתה של הקבוצה שזכתה (מכה מנצחת), וב-{len(lt)} היא הייתה של הקבוצה שהפסידה. {MISS} "
+        f"מתוך {len(wt)} המכות המנצחות, {int(wtop.iloc[0])} היו ב{BP[wtop.index[0]]} ו-{int(wtop.iloc[1])} ב{BP[wtop.index[1]]}.")
 body = '<h3>באיזה חלק גוף הושגה הנקודה (נגיעה מנצחת)</h3>' + tbl(['קבוצה', 'נקודות'] + [BP[b] for b in parts], rows)
 S.append(sec(5, 'עם איזה חלק גוף הייתה הנקודה', lead, body, 'point_touches.csv', 'v'))
 rows = []; mx = T.groupby(['player', 'body_part']).size().max()
@@ -200,27 +215,29 @@ for p in PL:
 rc = T[T.action == 'reception']; rr = []
 for p in PL:
     for b, g in rc[rc.player == p].groupby('body_part'):
-        if len(g) >= 3: rr.append((who(p), BP[b], len(g), bar(100 * (g.quality == 'to_attack').mean(), 100, TEAM[p], f"{pct((g.quality == 'to_attack').sum(), len(g))}"), int((g.quality == 'lost').sum())))
-best = {}
-for p in PL:
-    c = [(b, (g.quality == 'to_attack').mean(), len(g)) for b, g in rc[rc.player == p].groupby('body_part') if len(g) >= 5]
-    if c: best[p] = max(c, key=lambda x: (x[1], x[2]))
-bt = '; '.join(f"{PN[p]}: {BP[b]} ({v * 100:.0f}% מתוך {n})" for p, (b, v, n) in best.items())
-byteam = {tm: rc[rc.team == tm] for tm in ('ISR', 'BRA')}
-lead = (f"קבלה טובה היא קבלה שאחריה הקבוצה מצליחה לתקוף. ברזיל הצליחה בזה ב-{pct((byteam['BRA'].quality == 'to_attack').sum(), len(byteam['BRA']))} מהקבלות, וישראל ב-{pct((byteam['ISR'].quality == 'to_attack').sum(), len(byteam['ISR']))}. "
-        f"הקבלה הכי בטוחה של כל שחקן: {bt}.")
-body = ('<h3>אחוז הצלחה לפי סוג נגיעה</h3><p class="cap">נגיעה מוצלחת = הנקודה לא אבדה בנגיעה הזאת (הגדרת המאמן).</p>' + tbl(['שחקן'] + [AC[a] for a in AC], rows) +
-        '<h3>יציבות הקבלה לפי חלק גוף</h3>' + tbl(['שחקן', 'חלק גוף', 'קבלות', 'הגיעו להתקפה', 'הכדור אבד'], rr, 'מוצגים רק צירופים עם 3 קבלות לפחות. במדגמים של פחות מ-10 האחוז יכול להשתנות מאוד עם נגיעה אחת.'))
+        if len(g) >= 3: rr.append((who(p), BP[b], len(g), bar(100 * (g.quality == 'to_attack').mean(), 100, TEAM[p], f"{int((g.quality == 'to_attack').sum())} מתוך {len(g)} <small>({pct((g.quality == 'to_attack').sum(), len(g))})</small>"), int((g.quality == 'lost').sum())))
+byteam = {tm: rc[rc.team == tm] for tm in ('ISR', 'BRA')}; att = T[T.action == 'attack']; nok = int(T.success.notna().sum()); unkt = T[T.success.isna()]
+ka = [(who(p), len(g), bar(100 * (g.quality == 'kill').mean(), 100, TEAM[p], f"{int((g.quality == 'kill').sum())} מתוך {len(g)} <small>({pct((g.quality == 'kill').sum(), len(g))})</small>"), int((g.quality == 'returned').sum()), int((g.quality == 'lost').sum()), int((g.quality == 'unknown').sum()) or '') for p in PL for g in [att[att.player == p]]]
+lead = ("שלושה מדדים נפרדים. " +
+        f"קבלה שהובילה להתקפה: ברזיל {kn((byteam['BRA'].quality == 'to_attack').sum(), len(byteam['BRA']))}, ישראל {kn((byteam['ISR'].quality == 'to_attack').sum(), len(byteam['ISR']))}. " +
+        f"התקפה שהשיגה נקודה: ישראל {kn((att[att.team == 'ISR'].quality == 'kill').sum(), (att.team == 'ISR').sum())}, ברזיל {kn((att[att.team == 'BRA'].quality == 'kill').sum(), (att.team == 'BRA').sum())}. " +
+        f"נגיעה שלא הסתיימה באובדן הנקודה: {kn(ok.success.sum(), nok)}. " +
+        (f"{len(unkt)} מתוך {len(T)} הנגיעות לא סווגו (הנגיעה האחרונה בנקודות {' ו-'.join(str(int(r)) for r in unkt.rally)}), ולכן החישוב הזה הוא על {nok}." if len(unkt) else ''))
+body = ('<h3>התקפות שהשיגו נקודה</h3>' + tbl(['שחקן', 'התקפות', 'השיגו נקודה', 'היריב החזיר', 'הסתיימו באובדן הנקודה', 'לא סווגו'], ka) +
+        '<h3>קבלות: שיעור ההגעה להתקפה לפי חלק גוף</h3>' + tbl(['שחקן', 'חלק גוף', 'קבלות', 'הובילו להתקפה', 'הסתיימו באובדן הנקודה'], rr, 'מוצגים רק צירופים עם 3 קבלות לפחות. במדגמים של פחות מ-10 האחוז משתנה מאוד עם נגיעה אחת.') +
+        more('נגיעות שלא הסתיימו באובדן הנקודה, לפי שחקן וסוג פעולה', '<p class="cap">זה אינו שיעור ההתקפות שהשיגו נקודה: גם התקפה שהיריב החזיר נספרת כאן.</p>' + tbl(['שחקן'] + [AC[a] for a in AC], rows)))
 S.append(sec(7, 'אחוז הצלחה לפי סוג נגיעה ויציבות הקבלה', lead, body, 'touch_outcomes.csv', 'v'))
 
 # ---------------------------------------------------------------- 8 set quality
 sq = SQ[SQ.action == 'set']; rows = []
 for p in PL:
-    g = sq[sq.player == p]; rows.append((who(p), len(g), bar(g.air_time_s.median(), 2, TEAM[p], n1(g.air_time_s.median(), 2, ' שנ׳')), n1(g.apex_m.median(), 2, ' מ׳'), pct((g.quality == 'to_attack').sum(), len(g)), n1(g.partner_move_m.median(), 2, ' מ׳')))
-bp_ = [(BP[b], len(g), n1(g.air_time_s.median(), 2, ' שנ׳'), n1(g.apex_m.median(), 2, ' מ׳')) for b, g in sq.groupby('body_part') if len(g) >= 3]
-lead = (f"הגבהה רגילה נשארת באוויר {sq.air_time_s.median():.1f} שניות ועולה לגובה של {sq.apex_m.median():.0f} מ׳. כלומר, לשותף יש קצת יותר משנייה להתארגן להתקפה. "
-        f"כמעט כל ההגבהות הגיעו להתקפה: {int((T[T.action == 'set'].quality == 'to_attack').sum())} מתוך {int((T.action == 'set').sum())}.")
-body = tbl(['מגביה', 'הגבהות שנמדדו', 'זמן באוויר עד הנגיעה הבאה', 'גובה שיא', 'הסתיימו בהתקפה', 'תזוזת השותף עד ההתקפה'], rows) + '<h3>לפי חלק הגוף שבו הגביהו</h3>' + tbl(['חלק גוף', 'הגבהות', 'זמן באוויר', 'גובה שיא'], bp_, 'זמן האוויר נמדד בין שתי נגיעות מתויגות ולכן מדויק; גובה השיא הוא הערכה ממסלול הכדור.')
+    g = sq[sq.player == p]; rows.append((who(p), len(g), bar(g.air_time_s.median(), 2, TEAM[p], n1(g.air_time_s.median(), 1, ' שנ׳')), n1(g.apex_m.median(), 1, ' מ׳'), f"{int((g.quality == 'to_attack').sum())} מתוך {len(g)}", n1(g.partner_move_m.median(), 1, ' מ׳')))
+bp_ = [(BP[b], len(g), n1(g.air_time_s.median(), 1, ' שנ׳'), n1(g.apex_m.median(), 1, ' מ׳')) for b, g in sq.groupby('body_part') if len(g) >= 3]
+sets_ = T[T.action == 'set']
+lead = (f"זמן האוויר הטיפוסי של הגבהה היה {sq.air_time_s.median():.1f} שניות, וגובה השיא הטיפוסי כ-{sq.apex_m.median():.0f} מ׳ (אומדן ממצלמה אחת). "
+        f"מתוך {len(sets_)} הגבהות, {int((sets_.quality == 'to_attack').sum())} הובילו להתקפה ו-{int((sets_.quality == 'lost').sum())} הסתיימו באובדן הנקודה. "
+        f"הטבלה כוללת את {len(sq)} ההגבהות שאחריהן הייתה נגיעה, כי זמן האוויר נמדד עד הנגיעה הבאה.")
+body = tbl(['מגביה', 'הגבהות שנמדדו', 'זמן באוויר עד הנגיעה הבאה', 'גובה שיא', 'הובילו להתקפה', 'תזוזת השותף עד ההתקפה'], rows) + '<h3>לפי חלק הגוף שבו הגביהו</h3>' + tbl(['חלק גוף', 'הגבהות', 'זמן באוויר', 'גובה שיא'], bp_, 'זמן האוויר נמדד בין שתי נגיעות מתויגות ולכן מדויק; גובה השיא הוא אומדן ממצלמה אחת.')
 S.append(sec(8, 'איכות ההגבהה', lead, body, 'set_quality.csv', 'm'))
 
 # ---------------------------------------------------------------- 9 stable or moving
@@ -228,12 +245,13 @@ SL = {'set': 'עמד יציב', 'moving': 'הגיע בתנועה', 'jump': 'בק
 for p in PL:
     g = lab[lab.player == p]; rows.append((who(p), len(g)) + tuple(f"{int((g.stance == k).sum())} <small>({pct((g.stance == k).sum(), len(g))})</small>" for k in SL))
 ra = [(AC[a], len(g)) + tuple(f"{int((g.stance == k).sum())} <small>({pct((g.stance == k).sum(), len(g))})</small>" for k in SL) for a in AC for g in [lab[lab.action == a]]]
-sx = [(SL[k], len(g), pct(g.success.sum(), g.success.notna().sum())) for k in SL for g in [lab[lab.stance == k]]]
+sx = [(SL[k], len(g), kn(g.success.sum(), g.success.notna().sum())) for k in SL for g in [lab[lab.stance == k]]]
 recl = lab[lab.action == 'reception']
 sm_, ss_ = lab[lab.stance == 'moving'], lab[lab.stance == 'set']
-lead = (f"בדקנו ביד {len(lab)} נגיעות. ב-{pct((lab.stance == 'set').sum(), len(lab))} מהן השחקן עמד יציב, ב-{pct((lab.stance == 'moving').sum(), len(lab))} הגיע לכדור תוך כדי תנועה, וב-{pct((lab.stance == 'jump').sum(), len(lab))} קפץ. "
-        f"רוב הקבלות ({pct((recl.stance == 'moving').sum(), len(recl))}) נעשו בתנועה. כשהשחקן בתנועה הוא מצליח פחות: {pct(sm_.success.sum(), sm_.success.notna().sum())}, לעומת {pct(ss_.success.sum(), ss_.success.notna().sum())} כשהוא עומד יציב.")
-body = (tbl(['שחקן', 'נגיעות מסומנות'] + list(SL.values()), rows) + '<h3>לפי סוג הפעולה</h3>' + tbl(['פעולה', 'נגיעות מסומנות'] + list(SL.values()), ra) + '<h3>הצלחה לפי אופן ההגעה</h3>' + tbl(['אופן ההגעה', 'נגיעות', 'הצלחה'], sx,
+cnt = lambda k: kn((lab.stance == k).sum(), len(lab))
+lead = (f"במדגם של {len(lab)} נגיעות שתויגו ביד (מתוך {len(T)}): עמידה יציבה {cnt('set')}, הגעה בתנועה {cnt('moving')}, קפיצה {cnt('jump')}. "
+        f"מהקבלות שבמדגם, {kn((recl.stance == 'moving').sum(), len(recl))} נעשו בתנועה. במדגם המתויג נרשם שיעור נמוך יותר של נגיעות שלא הסתיימו באובדן הנקודה בתנועה: {int(sm_.success.sum())} מתוך {int(sm_.success.notna().sum())}, לעומת {int(ss_.success.sum())} מתוך {int(ss_.success.notna().sum())} בעמידה יציבה.")
+body = (tbl(['שחקן', 'נגיעות מסומנות'] + list(SL.values()), rows) + '<h3>לפי סוג הפעולה</h3>' + tbl(['פעולה', 'נגיעות מסומנות'] + list(SL.values()), ra) + '<h3>נגיעות שלא הסתיימו באובדן הנקודה, לפי אופן ההגעה</h3>' + tbl(['אופן ההגעה', 'נגיעות', 'לא הסתיימו באובדן הנקודה'], sx,
         f'רק {len(lab)} מתוך {len(T)} הנגיעות סומנו ידנית. זיהוי אוטומטי של יציבות ממצלמה אחת הגיע ל-52% דיוק בלבד, ולכן לא נעשה בו שימוש.'))
 S.append(sec(9, 'עמד יציב או הגיע לכדור בתנועה', lead, body, 'תיוג ידני של הבעלים (128 נגיעות), recomputed_2026-11-24/touches.csv', 'v'))
 
@@ -247,10 +265,15 @@ for p in PL:
 det = [(int(r.rally), f'<span class="dot {r.last_team}"></span>{PN.get(r.last_player, r.last_player)}', AC.get(r.action, r.action), BP.get(r.body_part, r.body_part), f'{int(r.touch_in_possession)} מתוך {int(r.possession_len)}' if np.isfinite(r.touch_in_possession) else '–',
         {'out': 'הכדור יצא', 'net': 'רשת', 'fault': 'עבירה', 'landed_in': 'נחת בצד שלו', 'landed_out': 'נחת בחוץ'}.get(r.end_type, r.end_type)) for r in lt.sort_values('rally').itertuples()]
 isr = lt[lt.last_team == 'ISR']; tip = isr.touch_in_possession.value_counts()
-lead = (f"ישראל איבדה {len(isr)} נקודות בטעות של עצמה, וברזיל רק {len(lt[lt.last_team == 'BRA'])}. מי נגע אחרון בכדור לפני שהנקודה אבדה: " + ', '.join(f"{PN[p]} ב-{n} נקודות" for p, n in isr.last_player.value_counts().items()) +
-        f". {int(tip.get(1, 0))} מתוך {len(isr)} הטעויות קרו כבר בנגיעה הראשונה של הקבוצה, לפני שהספיקה לבנות מהלך.")
-body = ('<h3>מי נגע אחרון בנקודות שהקבוצה שלו הפסידה</h3>' + tbl(['שחקן', 'נקודות', 'פעולה', 'חלק גוף', 'איזו נגיעה מתוך השלוש'], rows) +
-        '<details><summary>כל הנקודות שאבדו בטעות, אחת אחת</summary>' + tbl(['נקודה', 'נוגע אחרון', 'פעולה', 'חלק גוף', 'נגיעה', 'איך נגמר'], det) + '</details>')
+ET = {'out': 'הכדור יצא החוצה', 'net': 'הכדור נעצר ברשת', 'fault': 'עבירה', 'landed_in': 'הכדור נחת בצד שלה', 'landed_out': 'הכדור נחת בחוץ'}
+lost_n = {tm: int((OC.winner != tm).sum()) for tm in ('ISR', 'BRA')}; bra = lt[lt.last_team == 'BRA']
+endrows = [(f'<span class="dot {tm}"></span>{TN[tm]}', lost_n[tm], len(g)) + tuple(int((g.end_type == k).sum()) or '' for k in ET) for tm, g in (('ISR', isr), ('BRA', bra))]
+lead = (f"ישראל הפסידה {lost_n['ISR']} נקודות; ב-{len(isr)} מהן הנגיעה האחרונה בכדור הייתה שלה. ברזיל הפסידה {lost_n['BRA']} נקודות; ב-{len(bra)} מהן הנגיעה האחרונה הייתה שלה. "
+        "הנוגע האחרון הוא עובדה מתועדת על סיום הנקודה, לא קביעה מי טעה. אצל ישראל הנוגע האחרון היה " + ', '.join(f"{PN[p]} ב-{n} נקודות" for p, n in isr.last_player.value_counts().items()) +
+        f". ב-{int(tip.get(1, 0))} מתוך {len(isr)} זו הייתה הנגיעה הראשונה של ישראל ברצף. {MISS}")
+body = ('<h3>איך הסתיימו הנקודות שבהן הקבוצה המפסידה נגעה אחרונה</h3>' + tbl(['קבוצה', 'נקודות שהפסידה', 'מהן נגעה אחרונה'] + list(ET.values()), endrows) +
+        '<h3>מי נגע אחרון בנקודות האלה</h3>' + tbl(['שחקן', 'נקודות', 'פעולה', 'חלק גוף', 'איזו נגיעה מתוך השלוש'], rows) +
+        '<details><summary>כל הנקודות האלה, אחת אחת</summary>' + tbl(['נקודה', 'נוגע אחרון', 'פעולה', 'חלק גוף', 'נגיעה', 'איך הסתיימה'], det) + '</details>')
 S.append(sec(10, 'שרשרת הטעויות', lead, body, 'point_touches.csv, point_end_verified.csv', 'v'))
 
 # ---------------------------------------------------------------- 11 phase heat maps
@@ -261,9 +284,10 @@ for tm in ('ISR', 'BRA'):
         body += f'<div class="prow"><div class="pn">{who(p)}</div><div class="hrow sm">' + ''.join(heat(own_grid(p, ph), tm, PHN[ph], f"{PS[(PS.player == p) & (PS.phase == ph)].seconds.iloc[0]:.0f} שנ׳") for ph in PHN) + '</div></div>'
 rows = [(f'<span class="dot {r.team}"></span>{TN[r.team]}', PHN.get(r.phase, 'כל המשחק'), bar(100 * r.overlap, 100, r.team, f'{100 * r.overlap:.0f}%'), f'{PN[r.a]} {100 * r.a_left:.0f}% · {PN[r.b]} {100 * r.b_left:.0f}%', f'{r.a_from_net:.1f} / {r.b_from_net:.1f} מ׳') for r in PP.itertuples()]
 ov = PP[PP.phase == 'all'].set_index('team').overlap
-lead = (f"בשתי הקבוצות יש חלוקה ברורה: שחקן אחד שומר על צד שמאל והשני על צד ימין. בהגשה ובהגנה כל אחד נשאר באזור שלו. "
-        f"כשבונים התקפה ואחרי התקפה, השחקנים מתקרבים זה לזה. לאורך כל המשחק, האזורים של שני השותפים חופפים ב-{100 * ov['ISR']:.0f}% אצל ישראל וב-{100 * ov['BRA']:.0f}% אצל ברזיל.")
-body = '<p class="cap">חצי המגרש של השחקן מנקודת המבט שלו, הרשת למעלה. כל מפה מנורמלת לעצמה, והמספר הוא הזמן שנמדד בשלב.</p>' + body + '<h3>חפיפה בין השותפים לפי שלב</h3>' + tbl(['קבוצה', 'שלב', 'חפיפה בין מפות החום', 'זמן בחצי השמאלי', 'מרחק מהרשת (א / ב)'], rows, 'חפיפה 0% = כל שחקן באזור משלו; 100% = שניהם באותו מקום.')
+lead = (f"במפות החום של שתי הקבוצות, שחקן אחד שהה יותר בצד שמאל והשני בצד ימין. בהגשה ובהגנה האזורים נפרדים יותר, ובבניית מתקפה ואחרי התקפה הם קרובים יותר. "
+        f"החפיפה בין מפות החום של השותפים בכל המשחק: {100 * ov['ISR']:.0f}% אצל ישראל ו-{100 * ov['BRA']:.0f}% אצל ברזיל. חפיפה מתארת שימוש באותם אזורים לאורך זמן, לא בהכרח עמידה משותפת בהם באותו רגע.")
+body = ('<p class="cap">חצי המגרש של השחקן מנקודת המבט שלו, הרשת למעלה. כל מפה מנורמלת לעצמה, והמספר הוא הזמן שנמדד בשלב.</p>' + body +
+        more('חפיפה בין מפות החום של השותפים, לפי שלב', tbl(['קבוצה', 'שלב', 'חפיפה בין מפות החום', 'זמן בחצי השמאלי', 'מרחק מהרשת (א / ב)'], rows, 'חפיפה 0% = השחקנים לא שהו באותם אזורים; 100% = התפלגות זהה. לא נמדד אם שהו שם באותו זמן.')))
 S.append(sec(11, 'מפות חום לפי שלב במהלך', lead, body, 'phase_heatmaps.json, phase_heatmaps_pairs.csv', 'e'))
 
 # ---------------------------------------------------------------- 12 landing map
@@ -279,11 +303,11 @@ lead = f"מתוך {len(LD)} נקודות: ב-{int((LD.kind == 'in_court').sum())
 S.append(sec(12, 'מפת נחיתות הכדור בסוף כל נקודה', lead, '<p class="cap">המגרש כפי שהוא נראה במצלמה (הקבוצות מחליפות צדדים במהלך המשחק). אפשר לעמוד על נקודה כדי לראות את הפרטים.</p>' + court, 'point_landings.csv (סימון ידני)', 'v'))
 
 # ---------------------------------------------------------------- 13 return to base
-rows = [(who(r.player), AC[r.action], int(r.n), n1(r.dist_from_base, 2, ' מ׳'), bar(r.return_s_median, 3, TEAM[r.player], n1(r.return_s_median, 2, ' שנ׳')), f'{100 * r.returned_share:.0f}%') for r in RB.itertuples()]
+rows = [(who(r.player), AC[r.action], int(r.n), n1(r.dist_from_base, 1, ' מ׳'), bar(r.return_s_median, 3, TEAM[r.player], n1(r.return_s_median, 1, ' שנ׳')), f'{round(r.returned_share * r.n):.0f} מתוך {int(r.n)}') for r in RB.itertuples()]
 a_, s_ = RB[RB.action == 'attack'], RB[RB.action == 'set']
-lead = (f"אחרי התקפה לוקח לשחקן בין {a_.return_s_median.min():.1f} ל-{a_.return_s_median.max():.1f} שניות לחזור למקום הקבוע שלו, ואחרי הגבהה בין {s_.return_s_median.min():.1f} ל-{s_.return_s_median.max():.1f} שניות. "
-        f"הרבה פעמים המשחק ממשיך לפני שהוא מספיק לחזור.")
-body = tbl(['שחקן', 'אחרי', 'מקרים', 'מרחק מהבסיס ברגע הנגיעה', 'זמן חזרה טיפוסי', 'חזרות שהושלמו'], rows, 'בסיס = המיקום הממוצע של השחקן. חזרה = הגעה למרחק של עד מטר מהבסיס לפני שהנקודה נגמרה או שהוא נגע שוב.')
+lead = (f"חזרה כאן היא הגעה למרחק של עד מטר מהמיקום הממוצע של השחקן; לא נמדדה עמדה טקטית רצויה. אחרי התקפה, זמן החזרה הטיפוסי היה {a_.return_s_median.min():.1f} עד {a_.return_s_median.max():.1f} שניות, ואחרי הגבהה {s_.return_s_median.min():.1f} עד {s_.return_s_median.max():.1f} שניות. "
+        f"שיעור החזרות שהושלמו לפני שהנקודה נגמרה או שהשחקן נגע שוב: {100 * RB.returned_share.min():.0f}% עד {100 * RB.returned_share.max():.0f}%, לפי שחקן ופעולה.")
+body = tbl(['שחקן', 'אחרי', 'מקרים', 'מרחק מהמיקום הממוצע ברגע הנגיעה', 'זמן חזרה טיפוסי', 'חזרות שהושלמו'], rows, 'המיקומים הם אומדן ממצלמה אחת.')
 S.append(sec(13, 'חזרה לבסיס', lead, body, 'return_to_base.csv, return_to_base_summary.csv', 'e'))
 
 # ---------------------------------------------------------------- 14 body directions
@@ -293,8 +317,8 @@ for p in PL:
         g = DR[(DR.player == p) & (DR.action == a)]
         if len(g): rows.append((who(p), AC[a], len(g), n1(g['head'].median(), 0, '°'), n1(g.chest.median(), 0, '°'), n1(g.knees.median(), 0, '°'), n1(g.feet.median(), 0, '°'), bar(g.twist.median(), 90, TEAM[p], n1(g.twist.median(), 0, '°'))))
 da = DR.groupby('action')[['head', 'chest', 'knees', 'twist']].median()
-lead = (f"מדדנו לאן פונים הראש, החזה, הברכיים וכפות הרגליים בכל נגיעה. 0° אומר שהשחקן פונה ישר לרשת, ו-90° שהוא עומד עם הצד לרשת. "
-        f"בקבלה השחקנים פונים לרשת (ברכיים ב-{da.at['reception', 'knees']:.0f}°). בהגבהה ובהתקפה הם מסתובבים הצידה ({da.at['set', 'knees']:.0f}° ו-{da.at['attack', 'knees']:.0f}°).")
+lead = (f"אומדן ממצלמה אחת של הכיוון שאליו פונים הראש, החזה, הברכיים וכפות הרגליים בכל נגיעה. 0° אומר שהשחקן פונה ישר לרשת, ו-90° שהוא עומד עם הצד לרשת. "
+        f"זווית הברכיים הטיפוסית: {da.at['reception', 'knees']:.0f}° בקבלה, {da.at['set', 'knees']:.0f}° בהגבהה ו-{da.at['attack', 'knees']:.0f}° בהתקפה.")
 body = tbl(['שחקן', 'פעולה', 'נגיעות', 'ראש', 'חזה', 'ברכיים', 'כפות רגליים', 'פיתול הגוף'], rows,
            'כיוון הראש נמדד מהאוזניים לאף, ולא כיוון המבט בפועל. הכיוון הקדמי של הברכיים נקבע לפי כפות הרגליים. בבדיקה בעין על נקודה 51 השיטה התאימה לווידאו כמעט בכל הפריימים שנבדקו; כששחקן מסתכל ישר למעלה על כדור שמעליו, כיוון הראש אינו אמין.')
 S.append(sec(14, 'כיווני גוף ברגע הנגיעה', lead, body, 'report/touch_directions.csv (שיטת dirs_v4, שלד Sapiens2)', 'e'))
@@ -311,11 +335,11 @@ S.append(sec(15, 'נתונים נוספים: מיקום הרגל בהגבהה ו
 # ---------------------------------------------------------------- the five things to know first
 rfoot = rc[(rc.player == 'Ron_Ben_Ishay') & (rc.body_part == 'foot')]; mchest = rc[(rc.player == 'Maor_Haas') & (rc.body_part == 'chest')]
 bin_ = inc[(inc.winner == 'BRA') & (inc.landed_on == 'loser')]
-TOP = [('s10', f'{len(isr)}', 'נקודות שישראל איבדה בטעות של עצמה', f"ברזיל איבדה כך רק {len(lt[lt.last_team == 'BRA'])}. {int(tip.get(1, 0))} מהטעויות של ישראל קרו כבר בנגיעה הראשונה."),
-       ('s1', f'{pct(oall.conceded.sum(), len(oall))}', 'מההתקפות לשטח פנוי נגמרו בנקודה', f"כשהכדור נשלח למקום שמגן מגיע אליו, רק {pct(call.conceded.sum(), len(call))} נגמרו בנקודה. המגנים מכסים בממוצע רק {CV.pct.mean():.0f}% מהחצי שלהם."),
-       ('s7', f"{pct((rfoot.quality == 'to_attack').sum(), len(rfoot))}", 'מקבלות הרגל של רון הובילו להתקפה', f"אצל מאור, קבלת חזה הצליחה {int((mchest.quality == 'to_attack').sum())} מתוך {len(mchest)}."),
-       ('s2', f'{ic:.1f} מ׳', 'המרחק בין רון למאור כשספגו נקודה', f"כשהצליחו להחזיר את ההתקפה הם עמדו קרוב יותר: {ik:.1f} מ׳."),
-       ('s4', f"{int((bin_.depth == 'net').sum())} מתוך {len(bin_)}", 'מהכדורים שברזיל הנחיתה אצל ישראל נחתו ליד הרשת', "האזור שליד הרשת הוא המקום שבו ישראל ספגה הכי הרבה נקודות.")]
+TOP = [('s10', f"{len(isr)} מתוך {lost_n['ISR']}", 'נקודות שישראל הפסידה כשהנגיעה האחרונה הייתה שלה', f"אצל ברזיל: {len(bra)} מתוך {lost_n['BRA']}. ב-{int(tip.get(1, 0))} מה-{len(isr)} זו הייתה הנגיעה הראשונה של ישראל ברצף."),
+       ('s7', f"{int((rfoot.quality == 'to_attack').sum())} מתוך {len(rfoot)}", 'קבלות רגל של רון שהובילו להתקפה', f"קבלות חזה של מאור: {int((mchest.quality == 'to_attack').sum())} מתוך {len(mchest)}."),
+       ('s4', f"{int((bin_.depth == 'net').sum())} מתוך {len(bin_)}", 'מהכדורים שברזיל הנחיתה אצל ישראל נחתו ליד הרשת', 'נספרות רק נחיתות שהכריעו נקודה, לא כלל ההתקפות.'),
+       ('s1', f'{int(oall.conceded.sum())} מתוך {len(oall)}', 'התקפות לשטח שמחוץ להישג המגנים שנגמרו בנקודה', f"כיסוי משוער לפי מודל. לשטח שבהישג: {int(call.conceded.sum())} מתוך {len(call)}."),
+       ('s2', f'{ic:.1f} מ׳', f'המרחק הטיפוסי בין רון למאור בהתקפות שנגמרו בנקודה ({int(ai.conceded.sum())} מקרים)', f"בהתקפות שהוחזרו: {ik:.1f} מ׳ ({int((~ai.conceded).sum())} מקרים). אומדן ממצלמה אחת.")]
 tops = '<div class="tops">' + ''.join(f'<a class="top" href="#{h}"><span class="tn">{i}</span><span class="tv">{v}</span><span class="tl">{l}</span><span class="tx">{x}</span><span class="tm">לפרק המלא</span></a>' for i, (h, v, l, x) in enumerate(TOP, 1)) + '</div>'
 VD = 'scripts/video/design_v12/cache/match'; pts = ''
 for r in OC.itertuples():
@@ -337,14 +361,15 @@ function pick(b,play){var my=++seq,n=b.dataset.n;bs.forEach(function(x){x.classL
 load(n).then(function(u){if(my!==seq)return;v.src=u;now.textContent=info;if(play){var p=v.play();if(p&&p.catch)p.catch(function(){})}var i=bs.indexOf(b);if(i>=0&&i<bs.length-1)load(bs[i+1].dataset.n).catch(function(){})}).catch(function(e){if(my!==seq)return;v.src=url(n);now.textContent=info+' · הטעינה נכשלה ('+e.message+'), מנסה ישירות';if(play){var p=v.play();if(p&&p.catch)p.catch(function(){})}})}
 v.addEventListener('error',function(){now.textContent+=' · הדפדפן לא הצליח לנגן את הסרטון'});
 bs.forEach(function(b){b.addEventListener('click',function(){pick(b,true)})});v.addEventListener('ended',function(){var i=bs.findIndex(function(x){return x.classList.contains('on')});if(i>=0&&i<bs.length-1)pick(bs[i+1],true)});var pa=document.getElementById('pall');if(pa)pa.addEventListener('click',function(){if(bs.length){pick(bs[0],true);v.scrollIntoView({block:'center'})}});if(bs.length)pick(bs[0],false)})();</script>'''
-ORDER = [10, 7, 4, 12, 1, 2, 5, 8, 9, 6, 3, 11, 13, 14, 15]
+ORDER = [10, 5, 4, 12, 7, 8, 1, 2, 11]                                     # the main report; APX follows in the appendix
 # ---------------------------------------------------------------- reliability table
 rel = [('מי נגע בכדור ובאיזה חלק גוף', 'נבדק ביד', 'כל 317 הנגיעות עברו בדיקה של הבעלים'), ('סוג הפעולה (קבלה, הגבהה, התקפה)', 'נבדק ביד בחלקו', 'כלל שלוש הנגיעות + החלטות הבעלים; במדגם: 20/20 התקפות, 20/20 הגבהות, 14/20 קבלות'),
        ('מי זכה בכל נקודה ואיפה הכדור נחת', 'נבדק ביד', 'סומן נקודה־נקודה'), ('עמד יציב / בתנועה / קפיצה', 'נבדק ביד', '128 נגיעות בלבד'),
        ('מיקום השחקנים על המגרש', 'חישוב אוטומטי', 'מעקב וידאו ממצלמה אחת, עם תיקוני בעלים במקומות בעייתיים'), ('גובה ומסלול הכדור', 'חישוב אוטומטי', 'שחזור תלת־ממדי ממצלמה אחת'),
        ('זוויות מפרקים וכיווני גוף', 'חישוב אוטומטי', 'משלד Sapiens2; נמדד בתמונה או בהנחת גובה מפרקים קבוע'), ('שטח הגעה וכיסוי', 'מודל', 'עיגול אחיד: זמן מעוף × 1.8 מ׳ לשנייה, בלי כיוון ומהירות התנועה')]
 relt = tbl(['נתון', 'רמת ביטחון', 'הערה'], rel)
-nav = ''.join(f'<a href="#s{i}">{TT[i].rstrip("?")}</a>' for i in ORDER)
+nav = ''.join(f'<a href="#s{i}">{TT[i].rstrip("?")}</a>' for i in ORDER) + '<a href="#rel">מהימנות המדידות</a><a href="#apx">נספח</a>'
+srct = tbl(['פרק', 'קובצי מקור'], [(TT[i].rstrip('?'), f'<bdi dir="ltr">{e(SRC[i])}</bdi>') for i in ORDER + APX])
 CSS = open('scripts/report/report.css').read()
 page = f'''<meta charset="utf-8">
 <title>דוח משחק ישראל–ברזיל</title>
@@ -353,15 +378,17 @@ page = f'''<meta charset="utf-8">
 <style>{CSS}</style>
 <div dir="rtl" lang="he">
 <header class="hero"><div class="in"><p class="eyebrow">פוצ׳יוולי · גמר EFVL World Challenge · גראץ 2022</p><h1>ישראל נגד ברזיל</h1>
-<p class="sub">רון בן ישי ומאור האס מול פרנקלין והילטיניו. כל מה שמדדנו מהווידאו, מוסבר בפשטות: מה קרה, למה, ומה אפשר ללמוד.</p>
+<p class="sub">רון בן ישי ומאור האס מול פרנקלין והילטיניו. מה תועד במשחק, אילו דפוסים נמצאו ועד כמה המדידות מהימנות.</p>
 <div class="score"><div class="sc ISR"><span class="st">ישראל</span><span class="sv">{won.get('ISR', 0)}</span></div><div class="sm">נקודות</div><div class="sc BRA"><span class="sv">{won.get('BRA', 0)}</span><span class="st">ברזיל</span></div></div>{kpis}</div></header>
 <main class="wrap">
 {video}
-<section id="top" class="plain"><div class="sh"><h2>חמישה דברים שכדאי לדעת קודם</h2></div>{tops}</section>
+<section id="top" class="plain"><div class="sh"><h2>חמישה ממצאים מרכזיים</h2></div>{tops}</section>
 <nav aria-label="כל הפרקים"><span class="navl">כל הפרקים:</span>{nav}</nav>
 {''.join(SEC[i] for i in ORDER)}
 <section id="rel"><div class="sh"><h2>כמה אפשר לסמוך על כל נתון?</h2></div><p class="lead">חלק מהנתונים נבדקו ביד, נגיעה אחרי נגיעה. חלק אחר חושב אוטומטית ממצלמה אחת, ולכן הוא פחות מדויק. בראש כל פרק כתוב לאיזה סוג הוא שייך.</p>{relt}
-<p class="note">ערך טיפוסי = הערך האמצעי: בחצי מהמקרים התוצאה גבוהה ממנו ובחצי נמוכה ממנו. כשיש פחות מ-10 מקרים, המספר נותן כיוון ולא מסקנה.</p></section>
+<p class="note">ערך טיפוסי = הערך האמצעי: בחצי מהמקרים התוצאה גבוהה ממנו ובחצי נמוכה ממנו. כשיש פחות מ-10 מקרים, המספר נותן כיוון ולא מסקנה. הדוח מתאר את המשחק הזה בלבד.</p></section>
+<section id="apx"><div class="sh"><h2>נספח: פירוט נוסף</h2></div><p class="lead">פרקים עם טבלאות ארוכות ומדידות גוף מפורטות. לוחצים על כותרת כדי לפתוח.</p>{''.join(SEC[i] for i in APX)}
+<details class="apx"><summary><span class="at">קובצי המקור של כל פרק</span></summary>{srct}</details></section>
 <footer>הדוח נבנה אוטומטית מקובצי הנתונים על ידי scripts/report/build_match_report.py.</footer>
 </main></div>{JS}'''
 open(OUT, 'w').write(page); print('wrote', OUT, len(page) // 1024, 'KB')
