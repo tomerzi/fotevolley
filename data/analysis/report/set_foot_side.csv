@@ -1,0 +1,22 @@
+touch,rally,player,foot,across_hips,own_side,where,hip_px,reliable,success,quality
+31.0,10,Hiltinho,left,-1.19,1.19,outside own hip,19.3,False,1.0,to_attack
+41.0,12,Franklin,right,1.15,1.15,outside own hip,18.2,True,1.0,to_attack
+82.0,19,Ron_Ben_Ishay,right,3.71,3.71,outside own hip,20.3,True,0.0,lost
+87.0,20,Hiltinho,left,-2.4,2.4,outside own hip,24.3,True,1.0,to_attack
+98.0,21,Ron_Ben_Ishay,right,0.93,0.93,outside own hip,19.9,False,1.0,to_attack
+101.0,22,Ron_Ben_Ishay,left,-1.32,1.32,outside own hip,24.8,True,1.0,to_attack
+116.0,26,Ron_Ben_Ishay,right,-0.33,-0.33,across the body,26.9,True,1.0,to_attack
+127.0,27,Franklin,right,3.72,3.72,outside own hip,16.9,True,1.0,to_attack
+131.0,27,Ron_Ben_Ishay,right,3.08,3.08,outside own hip,25.8,True,1.0,to_attack
+137.0,27,Maor_Haas,right,0.09,0.09,centre of body,27.1,True,0.0,lost
+154.0,28,Maor_Haas,right,-0.2,-0.2,centre of body,25.0,False,1.0,to_attack
+169.0,29,Ron_Ben_Ishay,left,-2.78,2.78,outside own hip,20.3,True,1.0,to_attack
+180.0,31,Ron_Ben_Ishay,right,4.95,4.95,outside own hip,13.9,True,1.0,to_attack
+183.0,31,Franklin,right,-0.23,-0.23,centre of body,9.3,False,1.0,to_attack
+194.0,33,Hiltinho,left,0.65,-0.65,across the body,27.2,True,1.0,to_attack
+200.0,33,Hiltinho,left,1.49,-1.49,across the body,33.2,True,1.0,to_attack
+244.0,39,Hiltinho,left,-2.71,2.71,outside own hip,11.9,False,1.0,to_attack
+260.0,41,Franklin,right,2.08,2.08,outside own hip,18.0,True,1.0,to_attack
+295.0,48,Hiltinho,left,1.61,-1.61,across the body,24.8,True,1.0,to_attack
+316.0,51,Franklin,right,1.19,1.19,outside own hip,27.7,False,1.0,to_attack
+352.0,58,Ron_Ben_Ishay,right,-0.65,-0.65,across the body,14.4,True,1.0,to_attack
