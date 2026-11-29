@@ -22,3 +22,4 @@ coach_analysis/review/clips/
 
 # web copies of the Design v12 point films for the match report (re-create with scripts/video/design_v12/render_match.sh)
 coach_analysis/video/
+data/analysis/report/film_times/
