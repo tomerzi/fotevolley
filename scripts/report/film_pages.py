@@ -21,6 +21,24 @@ R = open('coach_analysis/match_report_full.html').read()
 head = R[:R.index('<div dir="rtl"')]
 vs = R.index('<section id="video"'); ve = R.index('</section>', vs) + len('</section>')
 video = R[vs:ve]
+JS1 = """<script>(function(){var v=document.getElementById('vid'),now=document.getElementById('vnow'),bs=[].slice.call(document.querySelectorAll('.pt[data-n]')),ST=%s,PU=%s,PO=%s,A=null,cur=null,seq=0,cache={};
+function info(b){return 'נקודה '+b.dataset.n+' · מערכה '+b.dataset.set+' · זכתה '+b.dataset.w+' · התוצאה אחריה: '+b.dataset.s}
+function mark(b){cur=b;bs.forEach(function(x){x.classList.toggle('on',x===b)});if(b)now.textContent=info(b)}
+function inA(n){return ST[n]!==undefined}
+function at(t){var c=null;bs.forEach(function(b){if(inA(b.dataset.n)&&ST[b.dataset.n]<=t+0.05)c=b});return c}
+function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function load(n){if(!cache[n])cache[n]=fetch('video/short/s'+n+'.mp4').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()}).then(function(bl){return URL.createObjectURL(new Blob([bl],{type:'video/mp4'}))}).catch(function(e){delete cache[n];throw e});return cache[n]}
+function fail(b){var n=b.dataset.n,k=PO[n],u=PU[k];now.textContent='';now.append(info(b)+' · לא הצלחתי לטעון את הנקודה כאן. ');if(u){var a=document.createElement('a');a.href=u+'#p'+n;a.target='_blank';a.rel='noopener';a.textContent='פתח אותה בחלק '+k;a.style.color='inherit';now.append(a)}}
+function go(b,doPlay){var n=b.dataset.n,my=++seq;mark(b);
+ if(inA(n)){if(!A)return;if(v.src!==A)v.src=A;var t=ST[n]+0.01;if(v.readyState>0)v.currentTime=t;else v.addEventListener('loadedmetadata',function(){v.currentTime=t},{once:true});if(doPlay)play();return}
+ now.textContent=info(b)+' · טוען…';load(n).then(function(u){if(my!==seq)return;v.src=u;now.textContent=info(b);if(doPlay)play();var i=bs.indexOf(b);if(i<bs.length-1&&!inA(bs[i+1].dataset.n))load(bs[i+1].dataset.n).catch(function(){})}).catch(function(){if(my===seq)fail(b)})}
+bs.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();go(b,true)})});
+v.addEventListener('timeupdate',function(){if(A&&v.src===A){var b=at(v.currentTime);if(b&&b!==cur)mark(b)}});
+v.addEventListener('ended',function(){var i=bs.indexOf(cur);if(v.src===A){var j=-1;bs.forEach(function(x,k){if(j<0&&!inA(x.dataset.n))j=k});if(j>=0)go(bs[j],true)}else if(i>=0&&i<bs.length-1)go(bs[i+1],true)});
+var pa=document.getElementById('pall');if(pa)pa.addEventListener('click',function(){if(bs.length){go(bs[0],true);v.scrollIntoView({block:'center'})}});
+now.textContent='טוען את הסרטון…';
+setTimeout(function(){var d=document.getElementById('vdata').textContent.replace(/\\s/g,'');try{var s=atob(d),n=s.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=s.charCodeAt(i);A=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}catch(e){A='data:video/mp4;base64,'+d}
+v.src=A;v.addEventListener('loadedmetadata',function(){mark(bs[0])},{once:true});var nx=bs.filter(function(x){return !inA(x.dataset.n)})[0];if(nx)load(nx.dataset.n).catch(function(){})},50)})();</script>"""
 JS = """<script>(function(){var v=document.getElementById('vid'),now=document.getElementById('vnow'),bs=[].slice.call(document.querySelectorAll('button.pt:not([disabled])')),ST=%s,cur=null;
 function at(t){var c=null;bs.forEach(function(b){if(ST[b.dataset.n]<=t+0.05)c=b});return c}
 function show(b){if(b===cur)return;cur=b;bs.forEach(function(x){x.classList.toggle('on',x===b)});if(b)now.textContent='נקודה '+b.dataset.n+' · מערכה '+b.dataset.set+' · זכתה '+b.dataset.w+' · התוצאה אחריה: '+b.dataset.s}
@@ -65,6 +83,9 @@ os.makedirs(out, exist_ok=True)
 for k in PARTS:
     v, js, data = page_video(k)
     if k == 1:
+        v = video.replace('<h2>', '<h2>', 1)
+        v = re.sub(r'<p class="lead">.*?</p>', '<p class="lead">כל 59 הנקודות כאן, באיכות גבוהה. הן מתנגנות ברצף, וכשנקודה נגמרת הבאה מתחילה לבד. אפשר גם ללחוץ על מספר כדי לקפוץ לנקודה.</p>', v, count=1, flags=re.S)
+        js = JS1 % (json.dumps({str(i): start[i] for i in start if part_of[i] == 1}), json.dumps(URL), json.dumps({str(i): part_of[i] for i in part_of}))
         h = R[:vs] + v + R[ve:]
         a = h.index("<script>(function(){var v=document.getElementById('vid')"); b = h.index('</script>', a) + len('</script>')
         h = h[:a] + js + h[b:]
