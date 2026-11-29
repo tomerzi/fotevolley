@@ -22,12 +22,13 @@ function show(n,t,doPlay){var my=++seq;mark(n);
 function dock(el){if(el)el.parentNode.insertBefore(player,el.nextSibling);else home.parentNode.insertBefore(player,home.nextSibling)}
 function endEv(){evN=null;if(evB)evB.classList.remove('on');evB=null}
 bs.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();endEv();dock(null);show(b.dataset.n,0,true)})});
-[].forEach.call(document.querySelectorAll('.evb'),function(b){b.addEventListener('click',function(){endEv();evN=b.dataset.n;evB=b;b.classList.add('on');dock(b.closest('.ev'));show(b.dataset.n,parseFloat(b.dataset.t)||0,true);
+[].forEach.call(document.querySelectorAll('.evb'),function(b){b.addEventListener('click',function(){endEv();evN=b.dataset.n;evB=b;b.classList.add('on');dock(b.closest('.evg'));show(b.dataset.n,parseFloat(b.dataset.t)||0,true);
  player.scrollIntoView({block:'nearest'})})});
 v.addEventListener('timeupdate',function(){if(!A||v.src!==A)return;var n=at(v.currentTime);if(evN&&n!==evN&&v.currentTime>ST[evN]){v.pause();endEv();return}if(n&&n!==cur)mark(n)});
 v.addEventListener('ended',function(){if(evN){endEv();return}var i=bs.indexOf(byN[cur]),nx=null;
  if(A&&v.src===A){for(var k=0;k<bs.length;k++)if(!inA(bs[k].dataset.n)){nx=bs[k];break}}else if(i>=0&&i<bs.length-1)nx=bs[i+1];if(nx)show(nx.dataset.n,0,true)});
 var pa=document.getElementById('pall');if(pa)pa.addEventListener('click',function(){if(bs.length){endEv();dock(null);show(bs[0].dataset.n,0,true);player.scrollIntoView({block:'center'})}});
+[].forEach.call(document.querySelectorAll('details.ev, details.evg'),function(x){x.addEventListener('toggle',function(){if(!x.open&&x.contains(player)){v.pause();endEv();dock(null)}})});
 var d=document.getElementById('vdata');
 if(d){now.textContent='טוען את הסרטון…';setTimeout(function(){var s64=d.textContent.replace(/\s/g,'');try{var s=atob(s64),n=s.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=s.charCodeAt(i);A=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}catch(e){A='data:video/mp4;base64,'+s64}
  v.src=A;if(bs.length)mark(bs[0].dataset.n)},50)}

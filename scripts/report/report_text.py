@@ -2,7 +2,7 @@
 usage: python scripts/report/report_text.py   ->  coach_analysis/match_report_text.md"""
 import re, html
 h = open('coach_analysis/match_report_full.html').read()
-h = re.sub(r'<(script|style|svg)[\s\S]*?</\1>', '', h); h = re.sub(r'<section id="video"[\s\S]*?</section>', '', h); h = re.sub(r'<div class="ev">[\s\S]*?</div></div></div>', '', h)
+h = re.sub(r'<(script|style|svg)[\s\S]*?</\1>', '', h); h = re.sub(r'<section id="video"[\s\S]*?</section>', '', h); h = re.sub(r'<details class="ev">[\s\S]*?</details></details>', '', h)
 h = re.sub(r'<span class="tm">.*?</span>', '', h); h = re.sub(r'<span class="tn">(.*?)</span>', r'\n\1. ', h)
 h = re.sub(r'<span class="t[vl]">(.*?)</span>', r'\1 ', h); h = re.sub(r'<span class="tx">(.*?)</span>', r'— \1\n', h)
 h = re.sub(r'<span class="at">(.*?)</span>', r'\n\n### \1\n', h); h = re.sub(r'<span class="chip[^>]*>(.*?)</span>', r' [\1]', h)

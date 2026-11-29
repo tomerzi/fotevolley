@@ -368,11 +368,18 @@ def tat(r, fr, back=30):
 LAST = T[T['last'] == True].set_index('rally').frame
 EVH = {}
 def ev(i, groups, note=''):
-    out = ''
+    """film evidence, closed by default: the reader opens the block, then the group, then picks a moment"""
+    gs = []
     for title, items in groups:
         b = ''.join(f'<button type="button" class="evb {tm}" data-n="{int(r)}" data-t="{t}">{e(lab)}</button>' for r, fr, lab, tm in items for t in [tat(r, fr)] if t is not None)
-        if b: out += f'<div class="evg"><span class="evt">{title}</span><div class="evs">{b}</div></div>'
-    if out: EVH[i] = f'<div class="ev"><p class="evh">ראו בווידאו{(" · " + note) if note else ""}</p>{out}</div>'
+        if b: gs.append((title, b.count('<button'), b))
+    if not gs: return
+    n = sum(g[1] for g in gs); one = len(gs) == 1
+    inner = ''.join(f'<details class="evg"{" open" if one else ""}><summary><span class="evt">{t}</span><span class="evc">{c}</span></summary><div class="evs">{b}</div></details>' for t, c, b in gs)
+    EVH[i] = (f'<details class="ev"><summary><span class="evh">ראו בווידאו</span><span class="evc">{n} רגעים</span></summary>'
+              + (f'<p class="evn">{note}. בוחרים קבוצה ואז רגע, והסרטון נפתח כאן.</p>' if note else '<p class="evn">בוחרים קבוצה ואז רגע, והסרטון נפתח כאן.</p>') + inner + '</details>')
+
+
 SN = lambda p: PN[p].split()[0]
 row_t = lambda r: TEAM.get(r.player, '')
 ev(10, [(f'{TN[tm]} נגעה אחרונה', [(r.rally, LAST.get(r.rally), f'נק׳ {int(r.rally)} · {SN(r.last_player)} · {AC.get(r.action, r.action)}', tm) for r in lt[lt.last_team == tm].sort_values('rally').itertuples()]) for tm in ('ISR', 'BRA')],
