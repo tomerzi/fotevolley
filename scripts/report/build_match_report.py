@@ -60,8 +60,8 @@ SEC = {}; SRC = {}; APX = [6, 9, 3, 13, 14, 15]                     # APX: chapt
 def sec(i, title, lead, body, src, level):
     chip = {'v': ('נבדק ביד', 'ok'), 'e': ('חישוב אוטומטי', 'est'), 'm': ('חלקו נבדק ביד', 'mix')}[level]
     SRC[i] = src
-    if i in APX: SEC[i] = f'<details class="apx" id="s{i}"><summary><span class="at">{TT[i]}</span><span class="chip {chip[1]}">{chip[0]}</span></summary><p class="lead">{lead}</p>{body}</details>'
-    else: SEC[i] = f'<section id="s{i}"><div class="sh"><h2>{TT[i]}</h2><span class="chip {chip[1]}">{chip[0]}</span></div><p class="lead">{lead}</p>{body}</section>'
+    if i in APX: SEC[i] = f'<details class="apx" id="s{i}"><summary><span class="at">{TT[i]}</span><span class="chip {chip[1]}">{chip[0]}</span></summary><p class="lead">{lead}</p><!--EV{i}-->{body}</details>'
+    else: SEC[i] = f'<section id="s{i}"><div class="sh"><h2>{TT[i]}</h2><span class="chip {chip[1]}">{chip[0]}</span></div><p class="lead">{lead}</p><!--EV{i}-->{body}</section>'
     return ''
 
 
@@ -122,7 +122,7 @@ for r, g in T.sort_values('frame').groupby('rally'):
         if len(d) < 2 or not target or not np.isfinite(target[0]) or end <= t.frame: continue
         fl = (end - t.frame) / 25; rr = float(np.clip(1.8 * fl, 0.8, 2.6)); left = np.mean([q[0] for q in d]) < 8; half = cells[(cells[:, 0] < 8) == left]
         dist = np.min([np.hypot(half[:, 0] - q[0], half[:, 1] - q[1]) for q in d], 0); tin = min(np.hypot(target[0] - q[0], target[1] - q[1]) for q in d) <= rr
-        cov.append(dict(defending=dteam, pct=100 * (dist <= rr).mean(), open=not tin, conceded=nxt is None, flight=fl))
+        cov.append(dict(rally=r, frame=int(t.frame), defending=dteam, pct=100 * (dist <= rr).mean(), open=not tin, conceded=nxt is None, flight=fl))
 CV = pd.DataFrame(cov); crow = []
 for tm in ('ISR', 'BRA'):
     g = CV[CV.defending == tm]; o = g[g.open]; c = g[~g.open]
@@ -349,18 +349,69 @@ first = next(int(r.rally) for r in OC.itertuples() if os.path.exists(f'{VD}/p{in
 video = f'''<section id="video" class="vsec"><div class="sh"><h2>כל המשחק בסרטון, נקודה אחרי נקודה</h2></div>
 <p class="lead">כל 59 הנקודות מתנגנות ברצף כסרטון אחד של כ־17 דקות: כשנקודה נגמרת, הבאה מתחילה לבד. אפשר גם לקפוץ ישר לנקודה מסוימת.</p>
 <p><button type="button" class="pall" id="pall">▶ נגן את כל המשחק מההתחלה</button></p>
-<div class="vbox"><video id="vid" controls playsinline preload="metadata"></video></div>
-<p class="vnow" id="vnow" aria-live="polite"></p>
+<div id="phome"></div><div id="player"><div class="vbox"><video id="vid" controls playsinline preload="metadata"></video></div>
+<p class="vnow" id="vnow" aria-live="polite"></p></div>
 <div class="pts" id="pts" role="group" aria-label="בחירת נקודה">{pts}</div>
 <p class="legend"><span class="dot ISR"></span>נקודה לישראל <span class="dot BRA"></span>נקודה לברזיל</p>
 <details><summary>איך לקרוא את הסרטון</summary><ul class="how"><li><b>LIVE</b>: המשחק רץ במהירות רגילה, עם שמות השחקנים והכדור.</li><li><b>TECHNIQUE</b>: רגע לפני נגיעה ובזמן שלה. על השחקן מסומנים כיוון הראש (מניפה), החזה (משטח), הברכיים (חץ) וכפות הרגליים, והנגיעה מוצגת בשלושה שלבים: הכנה, מגע והתאוששות.</li><li><b>TACTICS</b>: כשהתקפה באוויר. רואים לאן כל מגן מספיק להגיע, איזה שטח נשאר פנוי (באדום) ולאן הכדור הולך.</li><li>בפינה: מפת חום שמראה איפה כל קבוצה שהתה מתחילת הנקודה.</li></ul></details></section>'''
-JS = '''<script>(function(){var v=document.getElementById('vid'),now=document.getElementById('vnow'),bs=[].slice.call(document.querySelectorAll('.pt:not([disabled])'));
-var cache={},seq=0;function url(n){return (window.VSRC&&VSRC[n])||('video/short/s'+n+'.mp4')}
-function load(n){if(!cache[n]){cache[n]=fetch(url(n),{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()}).then(function(bl){return URL.createObjectURL(bl.type?bl:new Blob([bl],{type:'video/mp4'}))}).catch(function(e){delete cache[n];throw e})}return cache[n]}
-function pick(b,play){var my=++seq,n=b.dataset.n;bs.forEach(function(x){x.classList.toggle('on',x===b)});var info='נקודה '+n+' · מערכה '+b.dataset.set+' · זכתה '+b.dataset.w+' · התוצאה אחריה: '+b.dataset.s;now.textContent=info+' · טוען…';
-load(n).then(function(u){if(my!==seq)return;v.src=u;now.textContent=info;if(play){var p=v.play();if(p&&p.catch)p.catch(function(){})}var i=bs.indexOf(b);if(i>=0&&i<bs.length-1)load(bs[i+1].dataset.n).catch(function(){})}).catch(function(e){if(my!==seq)return;v.src=url(n);now.textContent=info+' · הטעינה נכשלה ('+e.message+'), מנסה ישירות';if(play){var p=v.play();if(p&&p.catch)p.catch(function(){})}})}
-v.addEventListener('error',function(){now.textContent+=' · הדפדפן לא הצליח לנגן את הסרטון'});
-bs.forEach(function(b){b.addEventListener('click',function(){pick(b,true)})});v.addEventListener('ended',function(){var i=bs.findIndex(function(x){return x.classList.contains('on')});if(i>=0&&i<bs.length-1)pick(bs[i+1],true)});var pa=document.getElementById('pall');if(pa)pa.addEventListener('click',function(){if(bs.length){pick(bs[0],true);v.scrollIntoView({block:'center'})}});if(bs.length)pick(bs[0],false)})();</script>'''
+JS = '<script>' + open('scripts/report/player.js').read() + '</script>'
+# ---------------------------------------------------------------- evidence: moments in the film behind each chapter
+FT = json.load(open(A + 'report/film_times.json'))
+_fm = pd.read_csv('data/mappings/frame_mapping_v3.csv'); _fm = _fm[~_fm.deleted].sort_values('v2_frame'); _V2 = _fm.v2_frame.to_numpy(); _V3 = _fm.v3_frame.to_numpy()
+def v3(f2):
+    i = int(np.searchsorted(_V2, f2, side='right')) - 1; return int(_V3[max(i, 0)])
+def tat(r, fr, back=30):
+    k = str(int(r))
+    if k not in FT or fr is None or not np.isfinite(fr): return None
+    a, t = FT[k]['A'], FT[k]['t']; return t[max(0, min(len(t) - 1, int(fr) - back - a))]
+LAST = T[T['last'] == True].set_index('rally').frame
+EVH = {}
+def ev(i, groups, note=''):
+    out = ''
+    for title, items in groups:
+        b = ''.join(f'<button type="button" class="evb {tm}" data-n="{int(r)}" data-t="{t}">{e(lab)}</button>' for r, fr, lab, tm in items for t in [tat(r, fr)] if t is not None)
+        if b: out += f'<div class="evg"><span class="evt">{title}</span><div class="evs">{b}</div></div>'
+    if out: EVH[i] = f'<div class="ev"><p class="evh">ראו בווידאו{(" · " + note) if note else ""}</p>{out}</div>'
+SN = lambda p: PN[p].split()[0]
+row_t = lambda r: TEAM.get(r.player, '')
+ev(10, [(f'{TN[tm]} נגעה אחרונה', [(r.rally, LAST.get(r.rally), f'נק׳ {int(r.rally)} · {SN(r.last_player)} · {AC.get(r.action, r.action)}', tm) for r in lt[lt.last_team == tm].sort_values('rally').itertuples()]) for tm in ('ISR', 'BRA')],
+   'כל כפתור פותח את הסרטון שנייה לפני הנגיעה האחרונה')
+ev(5, [(BP[b], [(r.rally, LAST.get(r.rally), f'נק׳ {int(r.rally)} · {SN(r.last_player)}', r.last_team) for r in wt[wt.body_part == b].sort_values('rally').itertuples()]) for b in wt.body_part.value_counts().index], 'המכה המנצחת בכל נקודה')
+dec = inc[inc.landed_on == 'loser']
+ev(4, [(f'{TN[tm]} הנחיתה אצל היריב', [(r.rally, v3(r.frame), f'נק׳ {int(r.rally)} · {DH[r.depth]} {LH[r.lane]}', tm) for r in dec[dec.winner == tm].sort_values('rally').itertuples()]) for tm in ('ISR', 'BRA')], 'שנייה לפני הנחיתה')
+ev(12, [(k, [(r.rally, v3(r.frame), f'נק׳ {int(r.rally)} · זכתה {TN[r.winner]}', r.winner) for r in LD[LD.kind == kk].sort_values('rally').itertuples()]) for kk, k in (('out', 'הכדור יצא החוצה'), ('net', 'הכדור נעצר ברשת'))],
+   'הנחיתות במגרש נמצאות בפרק "איפה נחתו הכדורים שהכריעו נקודה"')
+att = T[T.action == 'attack']
+tl = lambda g, f: [(r.rally, r.frame, f(r), r.team) for r in g.sort_values('frame').itertuples()]
+ev(7, [('התקפות שהשיגו נקודה', tl(att[att.quality == 'kill'], lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)} · {BP.get(r.body_part, "")}')),
+       ('התקפות שהסתיימו באובדן הנקודה', tl(att[att.quality == 'lost'], lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)}')),
+       ('קבלות שלא הובילו להתקפה', tl(rc[rc.quality != 'to_attack'], lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)} · {BP.get(r.body_part, "")}'))])
+sqf = sq.merge(T[['touch', 'frame', 'rally']], on=['touch'], how='left', suffixes=('', '_t')).dropna(subset=['air_time_s']).sort_values('air_time_s')
+lost_sets = T[(T.action == 'set') & (T.quality == 'lost')]
+ev(8, [('ההגבהות שהסתיימו באובדן הנקודה', tl(lost_sets, lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)}')),
+       ('ההגבהות הקצרות ביותר', [(r.rally, r.frame, f'נק׳ {int(r.rally)} · {r.air_time_s:.1f} שנ׳', TEAM[r.player]) for r in sqf.head(5).itertuples()]),
+       ('ההגבהות הארוכות ביותר', [(r.rally, r.frame, f'נק׳ {int(r.rally)} · {r.air_time_s:.1f} שנ׳', TEAM[r.player]) for r in sqf.tail(5).iloc[::-1].itertuples()])])
+CVr = CV[CV.conceded].sort_values('rally')
+ev(1, [('התקפות לשטח שמחוץ להישג שנגמרו בנקודה', [(r.rally, r.frame, f'נק׳ {int(r.rally)} · מגינה {TN[r.defending]}', r.defending) for r in CVr[CVr.open].itertuples()]),
+       ('התקפות לשטח שבהישג שנגמרו בנקודה', [(r.rally, r.frame, f'נק׳ {int(r.rally)} · מגינה {TN[r.defending]}', r.defending) for r in CVr[~CVr.open].itertuples()])],
+   'בכל רגע כזה הסרטון עובר למצב TACTICS ומצייר את שטח ההגעה')
+ai_ = at[at.defending_team == 'ISR'].sort_values('distance')
+ev(2, [('ישראל מגינה, המרחק הגדול ביותר', [(r.rally, r.frame, f'נק׳ {int(r.rally)} · {r.distance:.1f} מ׳', 'ISR') for r in ai_.tail(6).iloc[::-1].itertuples()]),
+       ('ישראל מגינה, המרחק הקטן ביותר', [(r.rally, r.frame, f'נק׳ {int(r.rally)} · {r.distance:.1f} מ׳', 'ISR') for r in ai_.head(6).itertuples()])], 'ברגע ההתקפה של ברזיל')
+srv = T.sort_values('frame').groupby('rally').head(1)
+ev(11, [('תחילת נקודה (קבלת הגשה)', tl(srv[srv.rally.isin(OC.rally.head(12))], lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)}')),
+        ('הגנה מול התקפה', tl(att[att.rally.between(41, 52)].groupby('rally').head(1), lambda r: f'נק׳ {int(r.rally)} · תוקף {SN(r.player)}'))],
+   'מפת החום של הנקודה מוצגת בפינת הסרטון')
+ev(6, [(BP[b], tl(T[T.body_part == b].groupby('player').head(2 if b in ('foot', 'chest', 'head') else 9), lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)}')) for b in parts if b != 'unknown'])
+SLB = {'set': 'עמד יציב', 'moving': 'הגיע בתנועה', 'jump': 'בקפיצה'}
+ev(9, [(SLB[k], tl(lab[lab.stance == k].groupby('player').head(2), lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)} · {AC[r.action]}')) for k in SLB], 'מהמדגם שתויג ביד')
+ev(3, [('נגיעות חזה', tl(ch.merge(T[['touch', 'frame', 'team']], on='touch', suffixes=('_b', '')).groupby('player').head(2), lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)}'))], 'בסרטון מצויר כיוון החזה והברכיים')
+RBD = pd.read_csv(A + 'return_to_base.csv'); RBD = RBD[~RBD.censored.astype(bool)] if 'censored' in RBD else RBD
+ev(13, [(f'חזרה אחרי {AC[a]}', tl(RBD[RBD.action == a].groupby('player').head(2), lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)} · {r.return_s:.1f} שנ׳')) for a in ('attack', 'set')])
+ev(14, [(AC[a], tl(DR[DR.action == a].groupby('player').head(1), lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)} · ברכיים {r.knees:.0f}°')) for a in AC], 'מצב TECHNIQUE מציג ראש, חזה, ברכיים וכפות רגליים')
+fsf = fs.merge(T[['touch', 'frame', 'team']], on='touch')
+ev(15, [('הגבהות רגל שנמדדו', tl(fsf, lambda r: f'נק׳ {int(r.rally)} · {SN(r.player)}'))])
+for i in SEC: SEC[i] = SEC[i].replace(f'<!--EV{i}-->', EVH.get(i, ''))
 ORDER = [10, 5, 4, 12, 7, 8, 1, 2, 11]                                     # the main report; APX follows in the appendix
 # ---------------------------------------------------------------- reliability table
 rel = [('מי נגע בכדור ובאיזה חלק גוף', 'נבדק ביד', 'כל 317 הנגיעות עברו בדיקה של הבעלים'), ('סוג הפעולה (קבלה, הגבהה, התקפה)', 'נבדק ביד בחלקו', 'כלל שלוש הנגיעות + החלטות הבעלים; במדגם: 20/20 התקפות, 20/20 הגבהות, 14/20 קבלות'),

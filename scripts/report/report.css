@@ -92,3 +92,13 @@ footer { font-size: 13.5px; color: var(--muted) }
 details.apx { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px } details.apx[open] summary { margin-bottom: 4px }
 details.apx > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap } .at { font-family: var(--display); font-size: 19px; font-weight: 800 }
 details.apx .chip { margin-top: 0 } details details, section > details { border-top: 1px solid var(--line) }
+/* evidence: moments in the film behind a chapter */
+.ev { display: flex; flex-direction: column; gap: 10px; background: var(--soft); border-radius: 12px; padding: 12px 14px }
+.evh { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted) } .evh::before { content: "▶ "; color: var(--accent) }
+.evg { display: flex; flex-direction: column; gap: 6px } .evt { font-size: 13.5px; font-weight: 700 }
+.evs { display: flex; flex-wrap: wrap; gap: 6px }
+.evb { font: 500 13.5px var(--font); font-variant-numeric: tabular-nums; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer }
+.evb.ISR { box-shadow: inset -3px 0 0 var(--isr) } .evb.BRA { box-shadow: inset -3px 0 0 var(--bra) }
+.evb:hover { border-color: var(--fg) } .evb.on { background: var(--fg); color: var(--bg); border-color: var(--fg) } .evb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+#player { display: flex; flex-direction: column; gap: 8px } .ev + #player .vnow { color: var(--fg) }
+section:not(.vsec) #player .vnow, details #player .vnow { color: var(--fg) }

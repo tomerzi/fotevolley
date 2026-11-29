@@ -46,3 +46,16 @@ def run(R):
 
 if __name__ == '__main__':
     for R in sys.argv[1:]: run(int(R))
+
+
+def frame_times(R):
+    """seconds into pR.short.mp4 at which each source frame of the rally first shows (same frame order as keep_mask)"""
+    P = d.ps.Point(R); st = d.plan(P); out = 20 + 10                                     # opening card kept, fade kept
+    tf = {int(t.frame): t for t in P.T.itertuples()}; times = []
+    for fr in range(P.A, P.B + 1):
+        s = st[fr]; times.append(round(out / 25, 2)); out += 1
+        if fr in tf:
+            t = tf[fr]; key = t.action == 'attack' or t.touch == P.LAST.touch
+            out += (8 + 30 + 8) if key else 0
+        if fr == (P.LAND_F or P.B): out += 10
+    return P.A, times
