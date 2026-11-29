@@ -282,7 +282,7 @@ PHN = {'serve': 'הגשה', 'reception': 'קבלה', 'build': 'בניית מתק
 for tm in ('ISR', 'BRA'):
     body += f'<h3>{TN[tm]}</h3>'
     for p in [q for q in PL if TEAM[q] == tm]:
-        body += f'<div class="prow"><div class="pn">{who(p)}</div><div class="hrow sm">' + ''.join(heat(own_grid(p, ph), tm, PHN[ph], f"{PS[(PS.player == p) & (PS.phase == ph)].seconds.iloc[0]:.0f} שנ׳") for ph in PHN) + '</div></div>'
+        body += f'<div class="prow"><div class="pn">{who(p)}</div><div class="hrow ph">' + ''.join(heat(own_grid(p, ph), tm, PHN[ph], f"{PS[(PS.player == p) & (PS.phase == ph)].seconds.iloc[0]:.0f} שנ׳") for ph in PHN) + '</div></div>'
 rows = [(f'<span class="dot {r.team}"></span>{TN[r.team]}', PHN.get(r.phase, 'כל המשחק'), bar(100 * r.overlap, 100, r.team, f'{100 * r.overlap:.0f}%'), f'{PN[r.a]} {100 * r.a_left:.0f}% · {PN[r.b]} {100 * r.b_left:.0f}%', f'{r.a_from_net:.1f} / {r.b_from_net:.1f} מ׳') for r in PP.itertuples()]
 ov = PP[PP.phase == 'all'].set_index('team').overlap
 lead = (f"במפות החום של שתי הקבוצות, שחקן אחד שהה יותר בצד שמאל והשני בצד ימין. בהגשה ובהגנה האזורים נפרדים יותר, ובבניית מתקפה ואחרי התקפה הם קרובים יותר. "
