@@ -1,0 +1,159 @@
+<title>גלריית פוצ׳יוולי גראץ 2022</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* Layout: the full analysis video first, then one wall of images per role in the project; a lightbox walks each wall. */
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --ink: #14202b; --mut: #5d6b78; --line: #d9e0e6; --accent: #257de0; --sand: #efe6d2;
+  --display: 'Rubik', 'Assistant', system-ui, sans-serif; --body: 'Assistant', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10161c; --surface: #18212a; --ink: #e8edf1; --mut: #9aa8b4; --line: #2b3742; --accent: #4b9bf0; --sand: #2a2419; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #10161c; --surface: #18212a; --ink: #e8edf1; --mut: #9aa8b4; --line: #2b3742; --accent: #4b9bf0; --sand: #2a2419; color-scheme: dark }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); direction: rtl;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 4rem }
+main { max-width: 1180px; margin: 0 auto; display: grid; gap: 2.6rem }
+header { padding-block: 2.4rem 0; display: grid; gap: .6rem }
+.eyebrow { font: 600 .8rem var(--body); letter-spacing: .08em; color: var(--mut) }
+h1 { font: 700 clamp(1.8rem, 4.5vw, 2.6rem)/1.15 var(--display); margin: 0; text-wrap: balance }
+h2 { font: 700 1.3rem/1.3 var(--display); margin: 0; display: flex; gap: .6rem; align-items: baseline; text-wrap: balance }
+h2 .n { font: 500 .9rem var(--body); color: var(--mut); font-variant-numeric: tabular-nums }
+p { margin: 0; max-width: 72ch }
+.lead { color: var(--mut); font-size: 1.05rem }
+nav { display: flex; flex-wrap: wrap; gap: .4rem }
+nav a { font: 600 .86rem var(--body); color: var(--ink); text-decoration: none; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface) }
+nav a:hover { border-color: var(--accent) }
+nav a span { color: var(--mut); font-weight: 400; margin-inline-start: .3rem; font-variant-numeric: tabular-nums }
+section { display: grid; gap: .8rem; min-width: 0; scroll-margin-top: 1rem }
+.desc { color: var(--mut); font-size: .95rem }
+.video { display: grid; gap: .7rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .8rem }
+.video video { width: 100%; height: auto; border-radius: 8px; background: #000; display: block; aspect-ratio: 16 / 9 }
+.chapters { display: flex; flex-wrap: wrap; gap: .3rem }
+.chapters button { font: 600 .78rem var(--body); font-variant-numeric: tabular-nums; min-width: 2.3rem; padding: .2rem .4rem; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer }
+.chapters button.isr { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)) }
+.chapters button[aria-current="true"] { background: var(--ink); color: var(--bg) }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--min, 230px), 1fr)); gap: .55rem }
+.grid.small { --min: 120px }
+.grid.wide { --min: 320px }
+.tile { display: grid; gap: .25rem; padding: .3rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; text-align: right; color: var(--ink); font: .78rem/1.35 var(--body) }
+.tile:hover { border-color: var(--accent) }
+.tile:focus-visible, .chapters button:focus-visible, nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.tile img { width: 100%; height: auto; border-radius: 5px; background: var(--sand); display: block }
+.more { justify-self: start; font: 600 .9rem var(--body); padding: .4rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer }
+dialog { width: min(1400px, 100vw - 16px); max-height: calc(100dvh - 16px); padding: 0; border: 0; border-radius: 12px; background: #0b0f13; color: #e8edf1 }
+dialog::backdrop { background: rgb(0 0 0 / .7) }
+.lb { display: grid; grid-template-rows: auto 1fr auto; max-height: calc(100dvh - 16px) }
+.lbh, .lbf { display: flex; gap: .6rem; align-items: center; padding: .6rem .9rem; flex-wrap: wrap }
+.lbh { justify-content: space-between }
+.lbh b { font: 600 .95rem var(--body) }
+.lb img { max-width: 100%; max-height: calc(100dvh - 140px); object-fit: contain; margin: 0 auto; display: block }
+.lb button { font: 600 .9rem var(--body); padding: .35rem .9rem; border-radius: 8px; border: 1px solid #3a4652; background: #18212a; color: #e8edf1; cursor: pointer }
+.lbf span { color: #9aa8b4; font-size: .85rem; font-variant-numeric: tabular-nums }
+footer { color: var(--mut); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 1rem }
+code { direction: ltr; unicode-bidi: embed; font-size: .85em }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">EFVL World Challenge · גראץ 2022 · גמר הגברים · ישראל מול ברזיל</div>
+    <h1>הגלריה של הפרויקט</h1>
+    <p class="lead">סרטון הניתוח המלא וכל {{count}} התמונות ששימשו בפרויקט, מקובצות לפי התפקיד שלהן. לחיצה על תמונה פותחת אותה בגדול, והחצים במקלדת עוברים בין התמונות.</p>
+    <nav id="nav" aria-label="קבוצות"></nav>
+  </header>
+
+  <section id="video">
+    <h2>סרטון הניתוח המלא <span class="n">60 ראלים · 10.4 דקות</span></h2>
+    <p class="desc">כל הראלים ברצף. בכל פריים מופיעים שמות השחקנים, המהירות והריבוע במגרש, הקו בין בני הזוג עם המרחק, חץ לכיוון הכתפיים, הכדור וגובהו, וכיתוב בכל נגיעה ובסוף כל נקודה. הכפתורים מתחת קופצים לתחילת כל ראלי (מסגרת כחולה: ישראל זכתה).</p>
+    <div class="video">
+      <video id="vid" controls playsinline preload="metadata"></video>
+      <div class="chapters" id="chapters" role="group" aria-label="קפיצה לראלי"></div>
+    </div>
+  </section>
+
+  <div id="sections" style="display:grid;gap:2.6rem"></div>
+
+  <footer>נבנה על ידי <code>scripts/site/build_gallery.py</code>. הסרטון והראיות נוצרו על ידי <code>scripts/evidence/render_evidence.py</code> מתוך <code>video/main_camera_clean_v3.mp4</code>.</footer>
+</main>
+
+<dialog id="lb" aria-label="תמונה">
+  <div class="lb">
+    <div class="lbh"><b id="lbcap"></b><button id="lbclose" type="button">סגירה</button></div>
+    <img id="lbimg" alt="">
+    <div class="lbf"><button id="lbprev" type="button">→ הקודמת</button><button id="lbnext" type="button">הבאה ←</button><span id="lbpos"></span></div>
+  </div>
+</dialog>
+
+<script>
+/*DATA*/
+const nav = document.getElementById('nav'), host = document.getElementById('sections');
+nav.insertAdjacentHTML('beforeend', `<a href="#video">סרטון<span>1</span></a>`);
+const PAGE = 60;
+// image bundles: base64 images packed in a few scripts, loaded the first time a tile needs one
+window.GB = {}; const loading = {};
+function bundle(k) {
+  return loading[k] ||= new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = G.bundles[k]; sc.onload = () => ok(GB[k]); sc.onerror = no; document.head.append(sc); });
+}
+const srcOf = it => it.b === undefined ? Promise.resolve(it.src) : bundle(it.b).then(b => b[it.src]);
+const lazy = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; lazy.unobserve(e.target);
+  srcOf(e.target._it).then(s => e.target.src = s); }), { rootMargin: '600px' });
+for (const s of G.sections) {
+  const a = document.createElement('a'); a.href = '#' + s.id; a.textContent = s.title;
+  const c = document.createElement('span'); c.textContent = s.items.length; a.append(c); nav.append(a);
+  const sec = document.createElement('section'); sec.id = s.id;
+  const h = document.createElement('h2'); h.textContent = s.title; const n = document.createElement('span'); n.className = 'n'; n.textContent = `${s.items.length} תמונות`; h.append(n);
+  const d = document.createElement('p'); d.className = 'desc'; d.textContent = s.desc;
+  const g = document.createElement('div'); g.className = 'grid' + (s.items[0] && s.items[0].w <= 300 ? ' small' : s.items[0] && s.items[0].w / s.items[0].h > 2.5 ? ' wide' : '');
+  sec.append(h, d, g);
+  let shown = 0;
+  const more = document.createElement('button'); more.className = 'more'; more.type = 'button';
+  const add = () => {
+    const end = Math.min(s.items.length, shown + PAGE);
+    for (let i = shown; i < end; i++) {
+      const it = s.items[i], b = document.createElement('button'); b.className = 'tile'; b.type = 'button';
+      const im = document.createElement('img'); im._it = it; lazy.observe(im); im.width = it.w; im.height = it.h; im.alt = it.cap;
+      const cp = document.createElement('span'); cp.textContent = it.cap;
+      b.append(im, cp); b.onclick = () => open(s, i); g.append(b);
+    }
+    shown = end; more.hidden = shown >= s.items.length; more.textContent = `הצגת עוד ${Math.min(PAGE, s.items.length - shown)} (מתוך ${s.items.length})`;
+  };
+  more.onclick = add; add(); sec.append(more); host.append(sec);
+}
+
+// lightbox
+const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+let cs = null, ci = 0;
+function show() { const it = cs.items[ci], at = ci; srcOf(it).then(s => { if (cs.items[ci] === it && at === ci) lbimg.src = s; }); lbimg.alt = it.cap; document.getElementById('lbcap').textContent = it.cap;
+  document.getElementById('lbpos').textContent = `${ci + 1} / ${cs.items.length} · ${cs.title}`; }
+function open(s, i) { cs = s; ci = i; show(); if (!lb.open) lb.showModal(); }
+const step = d => { if (!cs) return; ci = (ci + d + cs.items.length) % cs.items.length; show(); };
+document.getElementById('lbnext').onclick = () => step(1);
+document.getElementById('lbprev').onclick = () => step(-1);
+document.getElementById('lbclose').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
+
+// video chapters
+const vid = document.getElementById('vid'), ch = document.getElementById('chapters');
+const btns = G.chapters.map(c => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = c.r;
+  if (c.w === 'ישראל') b.className = 'isr';
+  b.title = `ראלי ${c.r} · ${c.w} זכתה · ${c.end}`; b.setAttribute('aria-label', b.title);
+  b.onclick = () => seek(c.p, c.t, true);
+  ch.append(b); return b;
+});
+// three video parts played as one: switch part on chapter click and at the end of a part
+let part = 0;
+function seek(p, t, play) {
+  const go = () => { vid.currentTime = t + 0.01; if (play) vid.play().catch(() => {}); };
+  if (p !== part || !vid.getAttribute('src')) { part = p; vid.src = G.parts[p]; vid.addEventListener('loadedmetadata', go, { once: true }); } else go();
+}
+vid.src = G.parts[0];
+vid.addEventListener('ended', () => { if (part < G.parts.length - 1) seek(part + 1, 0, true); });
+vid.addEventListener('timeupdate', () => {
+  let k = 0; G.chapters.forEach((c, i) => { if (c.p < part || (c.p === part && vid.currentTime >= c.t)) k = i; });
+  btns.forEach((b, i) => b.setAttribute('aria-current', i === k));
+});
+</script>
